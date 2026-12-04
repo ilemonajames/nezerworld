@@ -1,0 +1,1092 @@
+/* =========================================================
+   NEZER WORLD LTD
+   PROPERTIES PAGE STYLESHEET
+
+   Brand Colours:
+   Deep Purple: #4B1B8C
+   Purple:      #7B2BDF
+   Light Purple:#A05CFF
+   Pink:        #FF79C6
+========================================================= */
+
+
+/* =========================================================
+   1. PROPERTIES PAGE SETTINGS
+========================================================= */
+
+:root {
+    --property-purple-dark: #4B1B8C;
+    --property-purple: #7B2BDF;
+    --property-purple-light: #A05CFF;
+    --property-pink: #FF79C6;
+
+    --property-text: #2A2A2A;
+    --property-muted: #777080;
+    --property-white: #FFFFFF;
+    --property-background: #FAF7FF;
+    --property-border: #EDE5F7;
+
+    --property-gradient: linear-gradient(
+        135deg,
+        #4B1B8C,
+        #7B2BDF,
+        #A05CFF
+    );
+
+    --property-shadow: 0 12px 35px rgba(47, 19, 82, 0.09);
+
+    --property-transition: 0.3s ease;
+}
+
+
+/* =========================================================
+   2. PROPERTIES HERO SECTION
+========================================================= */
+
+.properties-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 105px 0 95px;
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255, 121, 198, 0.19),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(160, 92, 255, 0.17),
+            transparent 32%
+        ),
+        linear-gradient(
+            120deg,
+            #4B1B8C,
+            #7130BD 55%,
+            #8F4CE2
+        );
+    color: var(--property-white);
+}
+
+
+.properties-hero::before {
+    position: absolute;
+    top: -190px;
+    right: -100px;
+    z-index: -1;
+    width: 470px;
+    height: 470px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    content: "";
+}
+
+
+.properties-hero::after {
+    position: absolute;
+    bottom: -230px;
+    left: -120px;
+    z-index: -1;
+    width: 450px;
+    height: 450px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    content: "";
+}
+
+
+.properties-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 790px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+
+.properties-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    padding: 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFE0F3;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+
+.properties-label i {
+    font-size: 1rem;
+}
+
+
+.properties-hero h1 {
+    margin: 0 0 20px;
+    color: var(--property-white);
+    font-size: clamp(2.6rem, 5vw, 4.3rem);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.18;
+}
+
+
+.properties-hero h1 span {
+    display: inline-block;
+    color: #FFB9E3;
+}
+
+
+.properties-hero-content > p {
+    max-width: 640px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.98rem;
+    line-height: 1.9;
+}
+
+
+.properties-breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.78rem;
+}
+
+
+.properties-breadcrumb a {
+    color: var(--property-white);
+    transition: color var(--property-transition);
+}
+
+
+.properties-breadcrumb a:hover {
+    color: #FFB9E3;
+}
+
+
+.properties-breadcrumb i {
+    font-size: 0.65rem;
+    color: #FFB9E3;
+}
+
+
+/* =========================================================
+   3. PROPERTY INTRODUCTION
+========================================================= */
+
+.properties-intro {
+    padding: 85px 0 45px;
+    background: var(--property-white);
+}
+
+
+.properties-intro .section-heading {
+    max-width: 650px;
+}
+
+
+.properties-intro .col-lg-7 > p {
+    max-width: 600px;
+    margin: 0;
+    color: var(--property-muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+
+.properties-intro-note {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 23px;
+    border: 1px solid rgba(123, 43, 223, 0.09);
+    border-radius: 17px;
+    background: var(--property-background);
+}
+
+
+.properties-intro-note > i {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--property-gradient);
+    color: var(--property-white);
+    font-size: 1.4rem;
+}
+
+
+.properties-intro-note h6 {
+    margin: 0 0 4px;
+    color: var(--property-purple-dark);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+
+.properties-intro-note p {
+    margin: 0;
+    color: var(--property-muted);
+    font-size: 0.74rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   4. PROPERTY LISTING SECTION
+========================================================= */
+
+.property-listing-section {
+    padding: 45px 0 100px;
+    background: #FCFAFF;
+}
+
+
+/* =========================================================
+   5. PROPERTY SEARCH CONTAINER
+========================================================= */
+
+.property-search-wrapper {
+    padding: 30px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(123, 43, 223, 0.09);
+    border-radius: 22px;
+    background: var(--property-white);
+    box-shadow: 0 10px 35px rgba(47, 19, 82, 0.055);
+}
+
+
+.property-search-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+
+.property-search-heading .section-label {
+    margin-bottom: 6px;
+}
+
+
+.property-search-heading h3 {
+    margin: 0;
+    color: var(--property-purple-dark);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+
+.listing-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 50px;
+    background: #F4ECFF;
+    color: var(--property-purple);
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+.listing-counter i {
+    font-size: 0.95rem;
+}
+
+
+/* Search controls */
+
+.property-search-controls {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+
+.property-search-input {
+    position: relative;
+    flex: 1;
+}
+
+
+.property-search-input > i {
+    position: absolute;
+    top: 50%;
+    left: 18px;
+    color: var(--property-purple);
+    font-size: 1.05rem;
+    transform: translateY(-50%);
+}
+
+
+.property-search-input input {
+    width: 100%;
+    height: 54px;
+    padding: 0 18px 0 48px;
+    border: 1px solid var(--property-border);
+    border-radius: 12px;
+    outline: none;
+    background: #FEFCFF;
+    color: var(--property-text);
+    font-family: inherit;
+    font-size: 0.83rem;
+    transition:
+        border-color var(--property-transition),
+        box-shadow var(--property-transition);
+}
+
+
+.property-search-input input::placeholder {
+    color: #A29AAA;
+}
+
+
+.property-search-input input:focus {
+    border-color: var(--property-purple-light);
+    box-shadow: 0 0 0 4px rgba(123, 43, 223, 0.09);
+}
+
+
+.clear-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 0 18px;
+    border: 1px solid rgba(123, 43, 223, 0.2);
+    border-radius: 12px;
+    background: var(--property-white);
+    color: var(--property-purple);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--property-transition);
+}
+
+
+.clear-filter-btn:hover {
+    border-color: var(--property-purple);
+    background: var(--property-purple);
+    color: var(--property-white);
+}
+
+
+/* =========================================================
+   6. PROPERTY CATEGORY FILTERS
+========================================================= */
+
+.property-filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+
+.filter-btn {
+    padding: 9px 18px;
+    border: 1px solid var(--property-border);
+    border-radius: 50px;
+    background: var(--property-white);
+    color: #655D70;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--property-transition);
+}
+
+
+.filter-btn:hover {
+    border-color: var(--property-purple-light);
+    color: var(--property-purple);
+}
+
+
+.filter-btn.active {
+    border-color: transparent;
+    background: var(--property-gradient);
+    box-shadow: 0 5px 15px rgba(123, 43, 223, 0.18);
+    color: var(--property-white);
+}
+
+
+/* =========================================================
+   7. PROPERTY CARDS
+========================================================= */
+
+.property-grid {
+    align-items: stretch;
+}
+
+
+.property-card {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(123, 43, 223, 0.08);
+    border-radius: 19px;
+    background: var(--property-white);
+    box-shadow: 0 8px 24px rgba(47, 19, 82, 0.045);
+    transition:
+        transform var(--property-transition),
+        box-shadow var(--property-transition),
+        border-color var(--property-transition);
+}
+
+
+.property-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(160, 92, 255, 0.35);
+    box-shadow: var(--property-shadow);
+}
+
+
+/* =========================================================
+   8. PROPERTY IMAGE AREA
+========================================================= */
+
+.property-image {
+    position: relative;
+    height: 245px;
+    overflow: hidden;
+    background: #F0E7FA;
+}
+
+
+/* Image placeholder */
+
+.property-image-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 9px;
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 121, 198, 0.19),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #F5EDFF,
+            #FFF5FB
+        );
+    color: var(--property-purple);
+}
+
+
+.property-image-placeholder i {
+    font-size: 2.5rem;
+    opacity: 0.7;
+}
+
+
+.property-image-placeholder span {
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+
+.property-image-placeholder small {
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(123, 43, 223, 0.09);
+    color: var(--property-purple-dark);
+    font-size: 0.66rem;
+}
+
+
+/* Actual property image */
+
+.property-image > img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.55s ease;
+}
+
+
+.property-card:hover .property-image > img {
+    transform: scale(1.07);
+}
+
+
+/* Property status badge */
+
+.property-status {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+    display: inline-block;
+    padding: 7px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50px;
+    background: rgba(75, 27, 140, 0.9);
+    color: var(--property-white);
+    font-size: 0.67rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+}
+
+
+/* =========================================================
+   9. PROPERTY CARD INFORMATION
+========================================================= */
+
+.property-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 23px 21px 20px;
+}
+
+
+.property-location {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 11px;
+    color: var(--property-purple);
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+
+.property-location i {
+    color: var(--property-pink);
+}
+
+
+.property-card-content h4 {
+    margin: 0 0 11px;
+    color: var(--property-purple-dark);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+
+.property-card-content > p {
+    min-height: 76px;
+    margin: 0 0 18px;
+    color: var(--property-muted);
+    font-size: 0.78rem;
+    line-height: 1.85;
+}
+
+
+/* Property features */
+
+.property-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px 0;
+    margin-bottom: 16px;
+    border-top: 1px solid #F0EAF7;
+    border-bottom: 1px solid #F0EAF7;
+}
+
+
+.property-features span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #716A7B;
+    font-size: 0.69rem;
+}
+
+
+.property-features i {
+    color: var(--property-purple);
+    font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   10. PROPERTY PRICE AND DETAILS BUTTON
+========================================================= */
+
+.property-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+}
+
+
+.property-price {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+
+.property-price small {
+    color: var(--property-muted);
+    font-size: 0.65rem;
+}
+
+
+.property-price strong {
+    color: var(--property-purple-dark);
+    font-size: 0.87rem;
+    font-weight: 700;
+}
+
+
+.property-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 39px;
+    padding: 0 13px;
+    border: 1px solid rgba(123, 43, 223, 0.15);
+    border-radius: 9px;
+    background: #F7F1FF;
+    color: var(--property-purple);
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all var(--property-transition);
+}
+
+
+.property-view-btn:hover {
+    border-color: transparent;
+    background: var(--property-gradient);
+    color: var(--property-white);
+}
+
+
+.property-view-btn i {
+    transition: transform var(--property-transition);
+}
+
+
+.property-view-btn:hover i {
+    transform: translateX(4px);
+}
+
+
+/* =========================================================
+   11. NO SEARCH RESULTS
+========================================================= */
+
+.no-properties-message {
+    display: grid;
+    justify-items: center;
+    padding: 65px 20px;
+    margin-top: 20px;
+    border: 1px dashed rgba(123, 43, 223, 0.25);
+    border-radius: 20px;
+    background: var(--property-white);
+    text-align: center;
+}
+
+
+.no-properties-message[hidden] {
+    display: none !important;
+}
+
+
+.no-properties-message > i {
+    margin-bottom: 15px;
+    color: var(--property-purple);
+    font-size: 3rem;
+}
+
+
+.no-properties-message h4 {
+    margin: 0 0 8px;
+    color: var(--property-purple-dark);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+
+.no-properties-message p {
+    margin: 0;
+    color: var(--property-muted);
+    font-size: 0.82rem;
+}
+
+
+/* =========================================================
+   12. ADD PROPERTY / ENQUIRY NOTE
+========================================================= */
+
+.add-property-note {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 25px 27px;
+    margin-top: 55px;
+    border: 1px solid rgba(123, 43, 223, 0.1);
+    border-radius: 18px;
+    background: var(--property-white);
+    box-shadow: 0 7px 22px rgba(47, 19, 82, 0.035);
+}
+
+
+.add-property-icon {
+    display: grid;
+    width: 49px;
+    height: 49px;
+    flex: 0 0 49px;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--property-gradient);
+    color: var(--property-white);
+    font-size: 1.35rem;
+}
+
+
+.add-property-note > div:nth-child(2) {
+    flex: 1;
+}
+
+
+.add-property-note h5 {
+    margin: 0 0 4px;
+    color: var(--property-purple-dark);
+    font-size: 0.91rem;
+    font-weight: 700;
+}
+
+
+.add-property-note p {
+    margin: 0;
+    color: var(--property-muted);
+    font-size: 0.74rem;
+}
+
+
+.add-property-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 17px;
+    border-radius: 50px;
+    background: var(--property-gradient);
+    color: var(--property-white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all var(--property-transition);
+}
+
+
+.add-property-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(123, 43, 223, 0.2);
+    color: var(--property-white);
+}
+
+
+/* =========================================================
+   13. PROPERTY ENQUIRY SECTION
+========================================================= */
+
+.property-enquiry-section {
+    padding: 30px 0 90px;
+    background: #FCFAFF;
+}
+
+
+.property-enquiry-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 45px 48px;
+    border-radius: 23px;
+    background: var(--property-gradient);
+    box-shadow: 0 18px 42px rgba(75, 27, 140, 0.18);
+}
+
+
+.property-enquiry-wrapper > div {
+    max-width: 650px;
+}
+
+
+.property-enquiry-wrapper > div > span {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #FFD5EE;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+
+.property-enquiry-wrapper h2 {
+    margin: 0 0 12px;
+    color: var(--property-white);
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.3;
+}
+
+
+.property-enquiry-wrapper p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.83rem;
+    line-height: 1.85;
+}
+
+
+.property-enquiry-wrapper .btn-white-custom {
+    flex: 0 0 auto;
+}
+
+
+/* =========================================================
+   14. PROPERTY GRID FILTER SUPPORT
+========================================================= */
+
+.property-item[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   15. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .properties-hero {
+        padding: 85px 0;
+    }
+
+    .properties-intro {
+        padding-top: 70px;
+    }
+
+    .property-card-content {
+        padding: 21px 17px;
+    }
+
+    .property-enquiry-wrapper {
+        padding: 38px 32px;
+    }
+
+}
+
+
+/* =========================================================
+   16. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 767.98px) {
+
+    .properties-hero {
+        padding: 75px 0;
+    }
+
+    .properties-hero h1 {
+        font-size: clamp(2.35rem, 8vw, 3.3rem);
+        letter-spacing: -1.2px;
+    }
+
+    .properties-hero-content > p {
+        font-size: 0.88rem;
+    }
+
+    .properties-intro {
+        padding: 65px 0 35px;
+    }
+
+    .properties-intro-note {
+        margin-top: 10px;
+    }
+
+    .property-listing-section {
+        padding-top: 35px;
+        padding-bottom: 75px;
+    }
+
+    .property-search-wrapper {
+        padding: 23px 19px;
+        margin-bottom: 30px;
+    }
+
+    .property-search-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .property-search-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .clear-filter-btn {
+        width: 100%;
+    }
+
+    .property-filter-list {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 8px 14px;
+        font-size: 0.7rem;
+    }
+
+    .property-image {
+        height: 250px;
+    }
+
+    .property-card-content > p {
+        min-height: auto;
+    }
+
+    .add-property-note {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 23px 19px;
+        margin-top: 40px;
+    }
+
+    .add-property-note > div:nth-child(2) {
+        min-width: calc(100% - 70px);
+    }
+
+    .add-property-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .property-enquiry-wrapper {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 35px 25px;
+    }
+
+    .property-enquiry-wrapper .btn-white-custom {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   17. SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 575.98px) {
+
+    .properties-hero {
+        padding: 65px 0;
+    }
+
+    .properties-label {
+        font-size: 0.62rem;
+        letter-spacing: 1px;
+    }
+
+    .properties-hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .properties-breadcrumb {
+        margin-top: 22px;
+    }
+
+    .properties-intro .section-heading {
+        font-size: 1.9rem;
+    }
+
+    .property-search-heading h3 {
+        font-size: 1.15rem;
+    }
+
+    .listing-counter {
+        font-size: 0.7rem;
+    }
+
+    .property-image {
+        height: 225px;
+    }
+
+    .property-card-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .property-view-btn {
+        width: 100%;
+    }
+
+    .property-price strong {
+        font-size: 0.9rem;
+    }
+
+    .property-enquiry-wrapper {
+        padding: 30px 21px;
+        border-radius: 18px;
+    }
+
+}
+
+
+/* =========================================================
+   18. ACCESSIBILITY
+========================================================= */
+
+.filter-btn:focus-visible,
+.clear-filter-btn:focus-visible,
+.property-view-btn:focus-visible,
+.add-property-btn:focus-visible {
+    outline: 3px solid rgba(255, 121, 198, 0.8);
+    outline-offset: 4px;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .property-card,
+    .property-image > img,
+    .property-view-btn,
+    .filter-btn,
+    .clear-filter-btn {
+        transition: none !important;
+    }
+
+}
