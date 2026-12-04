@@ -1,257 +1,1274 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Nezer World Ltd – Real Estate Excellence</title>
 
-    <!-- BOOTSTRAP -->
+<head>
+
+    <!-- ======================================
+         BASIC PAGE SETTINGS
+    ======================================= -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Nezer World Ltd - Real estate solutions, property development, property sales and investment opportunities, with supporting haulage and logistics services.">
+
+    <meta name="theme-color" content="#4B1B8C">
+
+    <title>Nezer World Ltd | Real Estate & Property Solutions</title>
+
+
+    <!-- ======================================
+         GOOGLE FONTS
+    ======================================= -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+    <!-- ======================================
+         BOOTSTRAP
+    ======================================= -->
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- ICONS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
-    <style>
-        :root {
-            --purple: #7B2BDF; /* from your logo */
-            --purple-light: #A05CFF;
-            --purple-gradient: linear-gradient(135deg, #A05CFF, #7B2BDF);
-            --text-dark: #2A2A2A;
-        }
+    <!-- ======================================
+         BOOTSTRAP ICONS
+    ======================================= -->
 
-        body {
-            background: #fff;
-            font-family: "Poppins", sans-serif;
-            color: var(--text-dark);
-        }
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-        /* NAVBAR */
-        .navbar {
-            padding: 20px 0;
-            background: white;
-            border-bottom: 3px solid var(--purple);
-        }
 
-        .navbar-brand img {
-            height: 65px;
-        }
+    <!-- ======================================
+         CUSTOM CSS
+    ======================================= -->
 
-        .nav-link {
-            font-weight: 600;
-            color: var(--text-dark) !important;
-        }
+    <link rel="stylesheet" href="css/style.css">
 
-        .nav-link:hover {
-            color: var(--purple) !important;
-        }
 
-        /* HERO */
-        .hero {
-            padding: 120px 0;
-        }
-
-        .hero-title {
-            font-size: 3.2rem;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .hero-sub {
-            font-size: 1.2rem;
-            margin-top: 10px;
-            opacity: 0.8;
-        }
-
-        .hero-btn {
-            margin-top: 25px;
-            background: var(--purple-gradient);
-            color: #fff;
-            padding: 14px 40px;
-            font-weight: 600;
-            border-radius: 50px;
-            border: none;
-        }
-
-        .hero-img {
-            border-radius: 20px;
-            box-shadow: 0 6px 40px rgba(0,0,0,0.15);
-        }
-
-        /* SECTION TITLE */
-        .section-title {
-            font-size: 2.4rem;
-            color: var(--purple);
-            font-weight: 600;
-            margin-bottom: 25px;
-        }
-
-        /* PROPERTY CARDS */
-        .property-card {
-            border-radius: 20px;
-            border: none;
-            background: #fff;
-            box-shadow: 0 7px 25px rgba(0,0,0,0.08);
-            transition: all .3s ease;
-        }
-
-        .property-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-        }
-
-        .property-card img {
-            height: 240px;
-            object-fit: cover;
-            width: 100%;
-            border-radius: 20px 20px 0 0;
-        }
-
-        .property-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-
-        .property-price {
-            color: var(--purple);
-            font-weight: 700;
-        }
-
-        /* FOOTER */
-        footer {
-            background: var(--purple);
-            padding: 50px 0;
-            color: #fff;
-        }
-
-        footer a {
-            color: #fff;
-            text-decoration: underline;
-        }
-    </style>
 </head>
+
 
 <body>
 
-<!-- NAV -->
-<nav class="navbar navbar-expand-lg sticky-top shadow-sm">
-    <div class="container">
-        <a class="navbar-brand" href="#">
-            <img src="assets/images/logo.png" alt="Nezer World Logo">
-        </a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-            <span class="bi bi-list fs-1"></span>
-        </button>
+    <!-- ======================================
+         ACCESSIBILITY
+    ======================================= -->
 
-        <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link px-3" href="/">Home</a></li>
-                <li class="nav-item"><a class="nav-link px-3" href="pages/properties.html">Properties</a></li>
-                <li class="nav-item"><a class="nav-link px-3" href="pages/about.html">About Us</a></li>
-                <li class="nav-item"><a class="nav-link px-3" href="pages/contact.html">Contact</a></li>
-            </ul>
-        </div>
-    </div>
-</nav>
+    <a href="#main-content" class="skip-link">
+        Skip to content
+    </a>
 
-<!-- HERO SECTION -->
-<section class="hero">
-    <div class="container">
-        <div class="row align-items-center g-5">
-            <div class="col-md-6">
-                <h1 class="hero-title">Building Tomorrow’s Real Estate Today</h1>
-                <p class="hero-sub">
-                    Nezer World Ltd provides modern, secure, and luxurious properties across Nigeria’s major cities.
-                </p>
-                <a href="pages/properties.html" class="btn hero-btn">
-                    View Properties
-                    <i class="bi bi-arrow-right ms-2"></i>
+
+    <!-- ======================================
+         NAVIGATION BAR
+    ======================================= -->
+
+    <header class="site-header">
+
+        <nav class="navbar navbar-expand-lg">
+
+            <div class="container">
+
+
+                <!-- LOGO -->
+
+                <a class="navbar-brand" href="index.html">
+
+                    <img
+                        src="assets/images/logo.png"
+                        alt="Nezer World Ltd Logo"
+                        class="brand-logo"
+                    >
+
                 </a>
+
+
+                <!-- MOBILE MENU BUTTON -->
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#primaryNavigation"
+                    aria-controls="primaryNavigation"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation"
+                >
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+
+                <!-- NAVIGATION LINKS -->
+
+                <div class="collapse navbar-collapse" id="primaryNavigation">
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="pages/about.html">
+                                About Us
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="pages/properties.html">
+                                Properties
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="pages/services.html">
+                                Services
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="pages/invest.html">
+                                Investment
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="pages/careers.html">
+                                Careers
+                            </a>
+                        </li>
+
+                        <li class="nav-item ms-lg-3">
+
+                            <a href="pages/contact.html" class="nav-contact-btn">
+
+                                Contact Us
+
+                                <i class="bi bi-arrow-up-right"></i>
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
             </div>
 
-            <div class="col-md-6 text-center">
-                <img src="assets/images/hero1.png" class="img-fluid hero-img" alt="">
+        </nav>
+
+    </header>
+
+
+
+    <!-- ======================================
+         MAIN CONTENT
+    ======================================= -->
+
+    <main id="main-content">
+
+
+        <!-- ======================================
+             HERO SECTION
+        ======================================= -->
+
+        <section class="hero-section">
+
+            <div class="container">
+
+                <div class="row align-items-center gy-5">
+
+
+                    <!-- HERO TEXT -->
+
+                    <div class="col-lg-6">
+
+                        <div class="hero-content">
+
+
+                            <span class="hero-label">
+
+                                <span class="hero-label-dot"></span>
+
+                                REAL ESTATE & PROPERTY SOLUTIONS
+
+                            </span>
+
+
+                            <h1 class="hero-title">
+
+                                Building Your Future,
+
+                                <span>One Property at a Time.</span>
+
+                            </h1>
+
+
+                            <p class="hero-description">
+
+                                Discover property opportunities and real estate solutions with Nezer World Ltd.
+
+                                We bring together quality, professionalism and a vision for better living.
+
+                            </p>
+
+
+                            <!-- HERO BUTTONS -->
+
+                            <div class="hero-actions">
+
+                                <a href="pages/properties.html" class="btn-primary-custom">
+
+                                    Explore Properties
+
+                                    <i class="bi bi-arrow-right"></i>
+
+                                </a>
+
+
+                                <a href="pages/about.html" class="btn-outline-custom">
+
+                                    Discover Our Story
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- HERO HIGHLIGHTS -->
+
+                            <div class="hero-highlights">
+
+                                <div class="hero-highlight-item">
+
+                                    <i class="bi bi-house-heart"></i>
+
+                                    <span>Real Estate Solutions</span>
+
+                                </div>
+
+
+                                <div class="hero-highlight-item">
+
+                                    <i class="bi bi-shield-check"></i>
+
+                                    <span>Quality & Integrity</span>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- HERO IMAGE -->
+
+                    <div class="col-lg-6">
+
+                        <div class="hero-image-wrapper">
+
+
+                            <div class="hero-image-decoration"></div>
+
+
+                            <img
+                                src="assets/images/hero1.png"
+                                alt="Modern residential properties"
+                                class="hero-image"
+                            >
+
+
+                            <!-- FLOATING BRAND CARD -->
+
+                            <div class="hero-floating-card">
+
+                                <div class="floating-icon">
+
+                                    <i class="bi bi-buildings"></i>
+
+                                </div>
+
+
+                                <div>
+
+                                    <h6>Nezer World Ltd</h6>
+
+                                    <p>Where Quality Meets Vision</p>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
             </div>
-        </div>
-    </div>
-</section>
 
-<!-- PROPERTIES -->
-<section class="py-5">
-    <div class="container">
-        <h2 class="section-title">Featured Listings</h2>
+        </section>
 
-        <div class="row g-4">
 
-            <!-- Property 1 -->
-            <div class="col-md-4">
-                <div class="property-card card">
-                    <img src="assets/images/project1.jpg" alt="">
-                    <div class="card-body">
-                        <h5 class="property-title">4 Bedroom Luxury Duplex</h5>
-                        <p class="property-price">₦85,000,000 – Abuja</p>
-                        <p class="text-muted">Premium finishing, spacious rooms, gated estate.</p>
 
-                        <a href="pages/property-details.html" class="btn btn-light border w-100">
-                            View Details
+        <!-- ======================================
+             COMPANY HIGHLIGHTS
+        ======================================= -->
+
+        <section class="highlights-section">
+
+            <div class="container">
+
+                <div class="row g-4 text-center">
+
+
+                    <div class="col-6 col-md-3">
+
+                        <div class="highlight-item">
+
+                            <i class="bi bi-buildings"></i>
+
+                            <h6>Real Estate</h6>
+
+                            <p>Our Primary Focus</p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="col-6 col-md-3">
+
+                        <div class="highlight-item">
+
+                            <i class="bi bi-house-check"></i>
+
+                            <h6>Property Sales</h6>
+
+                            <p>Property Opportunities</p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="col-6 col-md-3">
+
+                        <div class="highlight-item">
+
+                            <i class="bi bi-graph-up-arrow"></i>
+
+                            <h6>Investment</h6>
+
+                            <p>Explore Opportunities</p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="col-6 col-md-3">
+
+                        <div class="highlight-item">
+
+                            <i class="bi bi-truck"></i>
+
+                            <h6>Logistics</h6>
+
+                            <p>Supporting Services</p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             ABOUT NEZER WORLD
+        ======================================= -->
+
+        <section class="about-preview section-padding">
+
+            <div class="container">
+
+                <div class="row align-items-center gy-5">
+
+
+                    <!-- ABOUT IMAGE -->
+
+                    <div class="col-lg-6">
+
+                        <div class="about-image-wrapper">
+
+                            <img
+                                src="assets/images/ChatGPT Image Nov 27, 2025, 07_02_06 PM.png"
+                                alt="Contemporary residential property"
+                                class="about-image"
+                                loading="lazy"
+                            >
+
+                            <div class="about-image-caption">
+
+                                <span>NEZER WORLD LTD</span>
+
+                                <p>Where Quality Meets Vision</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ABOUT TEXT -->
+
+                    <div class="col-lg-6">
+
+                        <div class="about-content">
+
+
+                            <span class="section-label">
+                                GET TO KNOW US
+                            </span>
+
+
+                            <h2 class="section-heading">
+
+                                Creating Possibilities Through
+
+                                <span>Real Estate.</span>
+
+                            </h2>
+
+
+                            <p>
+
+                                Nezer World Ltd is focused on real estate solutions, property development, sales, management and investment opportunities.
+
+                                Our goal is to provide services guided by professionalism, integrity and a commitment to quality.
+
+                            </p>
+
+
+                            <p>
+
+                                Beyond real estate, the company also provides haulage and logistics services as a supporting business area.
+
+                            </p>
+
+
+                            <a href="pages/about.html" class="text-link">
+
+                                More About Nezer World
+
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             REAL ESTATE SERVICES
+        ======================================= -->
+
+        <section class="services-section section-padding" id="services">
+
+            <div class="container">
+
+
+                <!-- SECTION HEADER -->
+
+                <div class="section-header text-center">
+
+                    <span class="section-label">
+                        WHAT WE DO
+                    </span>
+
+
+                    <h2 class="section-heading">
+
+                        Our Real Estate
+
+                        <span>Services</span>
+
+                    </h2>
+
+
+                    <p>
+
+                        Discover our range of services designed to support your property needs.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- SERVICE CARDS -->
+
+                <div class="row g-4 mt-4">
+
+
+                    <!-- SERVICE 1 -->
+
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="service-card">
+
+                            <div class="service-icon">
+
+                                <i class="bi bi-buildings"></i>
+
+                            </div>
+
+
+                            <h5>Real Estate Development</h5>
+
+
+                            <p>
+
+                                Supporting the development of residential and commercial property projects.
+
+                            </p>
+
+
+                            <a href="pages/services.html" class="service-link">
+
+                                Explore Service
+
+                                <i class="bi bi-arrow-up-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SERVICE 2 -->
+
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="service-card">
+
+                            <div class="service-icon">
+
+                                <i class="bi bi-house-check"></i>
+
+                            </div>
+
+
+                            <h5>Property Sales & Acquisition</h5>
+
+
+                            <p>
+
+                                Explore property opportunities and receive guidance throughout the acquisition process.
+
+                            </p>
+
+
+                            <a href="pages/properties.html" class="service-link">
+
+                                Explore Properties
+
+                                <i class="bi bi-arrow-up-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SERVICE 3 -->
+
+                    <div class="col-md-6 col-lg-4">
+
+                        <div class="service-card">
+
+                            <div class="service-icon">
+
+                                <i class="bi bi-key"></i>
+
+                            </div>
+
+
+                            <h5>Property Management</h5>
+
+
+                            <p>
+
+                                Property management solutions designed to support property owners and their investments.
+
+                            </p>
+
+
+                            <a href="pages/services.html" class="service-link">
+
+                                Explore Service
+
+                                <i class="bi bi-arrow-up-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+
+                <!-- MORE SERVICES -->
+
+                <div class="text-center mt-5">
+
+                    <a href="pages/services.html" class="btn-primary-custom">
+
+                        View All Services
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             PROPERTY OPPORTUNITIES
+        ======================================= -->
+
+        <section class="property-promo-section section-padding">
+
+            <div class="container">
+
+                <div class="property-promo-wrapper">
+
+
+                    <div class="row align-items-center gy-4">
+
+
+                        <div class="col-lg-7">
+
+                            <div class="property-promo-content">
+
+
+                                <span class="property-promo-label">
+
+                                    YOUR NEXT PROPERTY STARTS HERE
+
+                                </span>
+
+
+                                <h2>
+
+                                    Find The Right Property For Your Next Move.
+
+                                </h2>
+
+
+                                <p>
+
+                                    Whether you are exploring residential property or considering a real estate opportunity, let Nezer World help you take the next step.
+
+                                </p>
+
+
+                                <a href="pages/properties.html" class="btn-white-custom">
+
+                                    Browse Properties
+
+                                    <i class="bi bi-arrow-right"></i>
+
+                                </a>
+
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="col-lg-5">
+
+                            <div class="property-promo-image">
+
+                                <img
+                                    src="assets/images/hero1.png"
+                                    alt="Modern residential development"
+                                    loading="lazy"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             WHY CHOOSE NEZER WORLD
+        ======================================= -->
+
+        <section class="why-section section-padding">
+
+            <div class="container">
+
+
+                <div class="row align-items-center gy-5">
+
+
+                    <div class="col-lg-5">
+
+                        <span class="section-label">
+                            WHY NEZER WORLD
+                        </span>
+
+
+                        <h2 class="section-heading">
+
+                            More Than Properties.
+
+                            <span>A Vision For The Future.</span>
+
+                        </h2>
+
+
+                        <p>
+
+                            We believe that good service begins with understanding our clients' needs and approaching every opportunity with care and professionalism.
+
+                        </p>
+
+
+                        <a href="pages/about.html" class="text-link">
+
+                            Learn More About Us
+
+                            <i class="bi bi-arrow-right"></i>
+
                         </a>
+
                     </div>
+
+
+
+                    <div class="col-lg-7">
+
+                        <div class="why-grid">
+
+
+                            <div class="why-card">
+
+                                <div class="why-icon">
+
+                                    <i class="bi bi-shield-check"></i>
+
+                                </div>
+
+
+                                <h5>Integrity</h5>
+
+
+                                <p>
+
+                                    We value honesty, accountability and professional conduct.
+
+                                </p>
+
+                            </div>
+
+
+
+                            <div class="why-card">
+
+                                <div class="why-icon">
+
+                                    <i class="bi bi-stars"></i>
+
+                                </div>
+
+
+                                <h5>Quality</h5>
+
+
+                                <p>
+
+                                    We place importance on quality in our services and business approach.
+
+                                </p>
+
+                            </div>
+
+
+
+                            <div class="why-card">
+
+                                <div class="why-icon">
+
+                                    <i class="bi bi-lightbulb"></i>
+
+                                </div>
+
+
+                                <h5>Innovation</h5>
+
+
+                                <p>
+
+                                    We appreciate fresh ideas and better ways of delivering value.
+
+                                </p>
+
+                            </div>
+
+
+
+                            <div class="why-card">
+
+                                <div class="why-icon">
+
+                                    <i class="bi bi-people"></i>
+
+                                </div>
+
+
+                                <h5>Customer Focus</h5>
+
+
+                                <p>
+
+                                    We pay attention to our clients and the needs behind every enquiry.
+
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
                 </div>
+
+
             </div>
 
-            <!-- Property 2 -->
-            <div class="col-md-4">
-                <div class="property-card card">
-                    <img src="assets/images/project2.jpg" alt="">
-                    <div class="card-body">
-                        <h5 class="property-title">Smart Terrace Apartment</h5>
-                        <p class="property-price">₦120,000,000 – Lekki</p>
-                        <p class="text-muted">Smart home automation & furnished interior.</p>
+        </section>
 
-                        <a href="#" class="btn btn-light border w-100">View Details</a>
+
+
+        <!-- ======================================
+             HAULAGE AND LOGISTICS
+             SECONDARY BUSINESS SECTION
+        ======================================= -->
+
+        <section class="logistics-section section-padding">
+
+            <div class="container">
+
+
+                <div class="row align-items-center gy-5">
+
+
+                    <!-- LOGISTICS TEXT -->
+
+                    <div class="col-lg-6">
+
+                        <span class="section-label">
+
+                            OUR ADDITIONAL SERVICES
+
+                        </span>
+
+
+                        <h2 class="section-heading">
+
+                            Supporting Your Needs Beyond
+
+                            <span>Real Estate.</span>
+
+                        </h2>
+
+
+                        <p>
+
+                            In addition to our real estate operations, Nezer World Ltd also provides haulage and logistics services.
+
+                        </p>
+
+
+                        <p>
+
+                            This business area complements our wider company operations while real estate remains our primary focus.
+
+                        </p>
+
+
+                        <a href="pages/services.html" class="text-link">
+
+                            Discover Our Services
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+
                     </div>
+
+
+
+                    <!-- LOGISTICS IMAGES -->
+
+                    <div class="col-lg-6">
+
+                        <div class="logistics-gallery">
+
+
+                            <img
+                                src="assets/images/project1.jpg"
+                                alt="Nezer World haulage and logistics operations"
+                                class="logistics-image logistics-image-main"
+                                loading="lazy"
+                            >
+
+
+                            <img
+                                src="assets/images/project2.jpg"
+                                alt="Logistics equipment and transportation activity"
+                                class="logistics-image logistics-image-small"
+                                loading="lazy"
+                            >
+
+
+                            <div class="logistics-badge">
+
+                                <i class="bi bi-truck"></i>
+
+                                <span>Haulage & Logistics</span>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
                 </div>
+
+
             </div>
 
-            <!-- Property 3 -->
-            <div class="col-md-4">
-                <div class="property-card card">
-                    <img src="assets/images/project3.jpg" alt="">
-                    <div class="card-body">
-                        <h5 class="property-title">Luxury Waterfront Villa</h5>
-                        <p class="property-price">₦350,000,000 – Banana Island</p>
-                        <p class="text-muted">Exclusive lifestyle with lagoon view.</p>
+        </section>
 
-                        <a href="#" class="btn btn-light border w-100">View Details</a>
+
+
+        <!-- ======================================
+             CONTACT CALL TO ACTION
+        ======================================= -->
+
+        <section class="contact-cta-section">
+
+            <div class="container">
+
+                <div class="contact-cta-wrapper">
+
+
+                    <div>
+
+                        <span class="cta-label">
+
+                            LET'S WORK TOGETHER
+
+                        </span>
+
+
+                        <h2>
+
+                            Ready To Take Your Next Step?
+
+                        </h2>
+
+
+                        <p>
+
+                            Speak with Nezer World Ltd about your property needs and business enquiries.
+
+                        </p>
+
                     </div>
+
+
+
+                    <a href="pages/contact.html" class="btn-white-custom">
+
+                        Contact Our Team
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+
                 </div>
+
             </div>
+
+        </section>
+
+
+
+    </main>
+
+
+
+    <!-- ======================================
+         FOOTER
+    ======================================= -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+
+            <div class="row g-5">
+
+
+                <!-- COMPANY INFORMATION -->
+
+                <div class="col-lg-4">
+
+                    <a href="index.html" class="footer-brand">
+
+                        <img
+                            src="assets/images/logo.png"
+                            alt="Nezer World Ltd"
+                        >
+
+                    </a>
+
+
+                    <p class="footer-description">
+
+                        Nezer World Ltd is committed to delivering real estate solutions guided by quality, integrity and vision.
+
+                    </p>
+
+
+                    <p class="footer-motto">
+
+                        "Where Quality Meets Vision"
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- QUICK LINKS -->
+
+                <div class="col-6 col-lg-2">
+
+                    <h5>Quick Links</h5>
+
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="index.html">Home</a>
+                        </li>
+
+                        <li>
+                            <a href="pages/about.html">About Us</a>
+                        </li>
+
+                        <li>
+                            <a href="pages/properties.html">Properties</a>
+                        </li>
+
+                        <li>
+                            <a href="pages/services.html">Services</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!-- MORE LINKS -->
+
+                <div class="col-6 col-lg-2">
+
+                    <h5>Explore</h5>
+
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="pages/invest.html">Investment</a>
+                        </li>
+
+                        <li>
+                            <a href="pages/careers.html">Careers</a>
+                        </li>
+
+                        <li>
+                            <a href="pages/contact.html">Contact</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="col-lg-4">
+
+                    <h5>Get In Touch</h5>
+
+
+                    <ul class="footer-contact">
+
+
+                        <li>
+
+                            <i class="bi bi-envelope"></i>
+
+                            <a href="mailto:nezerworld24@gmail.com">
+
+                                nezerworld24@gmail.com
+
+                            </a>
+
+                        </li>
+
+
+                        <li>
+
+                            <i class="bi bi-globe"></i>
+
+                            <span>Real Estate & Logistics</span>
+
+                        </li>
+
+
+                        <li>
+
+                            <i class="bi bi-quote"></i>
+
+                            <span>Where Quality Meets Vision</span>
+
+                        </li>
+
+
+                    </ul>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- FOOTER BOTTOM -->
+
+            <div class="footer-bottom">
+
+
+                <p>
+
+                    &copy; 2026 Nezer World Ltd. All Rights Reserved.
+
+                </p>
+
+
+                <a href="#main-content">
+
+                    Back To Top
+
+                    <i class="bi bi-arrow-up"></i>
+
+                </a>
+
+
+            </div>
+
 
         </div>
 
-    </div>
-</section>
+    </footer>
 
-<!-- FOOTER -->
-<footer>
-    <div class="container text-center">
-        <h5 class="fw-bold">Nezer World Ltd</h5>
-        <p class="mb-1">
-            Motto: <i>"Where Quality Meets Vision"</i>
-        </p>
 
-        <p class="mt-3 mb-0">
-            <a href="mailto:nezerworld24@gmail.com">nezerworld24@gmail.com</a> • 
-            <a href="#">Twitter: @NezerWorld24</a> • 
-            <a href="#">Instagram: @nezerworld24</a>
-        </p>
 
-        <p class="mt-2">© 2025 Nezer World Ltd — All Rights Reserved</p>
-    </div>
-</footer>
+    <!-- ======================================
+         BOOTSTRAP JAVASCRIPT
+    ======================================= -->
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 
 </body>
+
 </html>
