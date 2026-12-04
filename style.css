@@ -1,0 +1,1736 @@
+/* =========================================================
+   NEZER WORLD LTD — HOMEPAGE STYLESHEET
+   Brand: Deep Purple, Purple, Light Purple and Pink
+   Framework: Bootstrap 5 + Custom CSS
+========================================================= */
+
+
+/* =========================================================
+   1. DESIGN TOKENS & RESET
+========================================================= */
+
+:root {
+    --nw-purple-dark: #4B1B8C;
+    --nw-purple: #7B2BDF;
+    --nw-purple-light: #A05CFF;
+    --nw-pink: #FF79C6;
+
+    --nw-text: #2A2A2A;
+    --nw-muted: #707080;
+    --nw-white: #FFFFFF;
+    --nw-page: #FFFFFF;
+    --nw-soft: #FAF7FF;
+    --nw-soft-pink: #FFF5FB;
+    --nw-border: #EDE5F7;
+
+    --nw-gradient: linear-gradient(
+        135deg,
+        #4B1B8C 0%,
+        #7B2BDF 58%,
+        #A05CFF 100%
+    );
+
+    --nw-gradient-soft: linear-gradient(
+        135deg,
+        rgba(123, 43, 223, 0.09),
+        rgba(255, 121, 198, 0.12)
+    );
+
+    --nw-shadow-sm: 0 8px 24px rgba(47, 19, 82, 0.07);
+    --nw-shadow-md: 0 18px 45px rgba(47, 19, 82, 0.12);
+    --nw-shadow-lg: 0 25px 65px rgba(47, 19, 82, 0.17);
+
+    --nw-radius-sm: 12px;
+    --nw-radius-md: 20px;
+    --nw-radius-lg: 30px;
+
+    --nw-transition: 0.3s ease;
+}
+
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+
+body {
+    margin: 0;
+    min-width: 320px;
+    overflow-x: hidden;
+    background: var(--nw-page);
+    color: var(--nw-text);
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+
+::selection {
+    color: var(--nw-white);
+    background: var(--nw-purple);
+}
+
+
+/* Accessibility */
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2000;
+    padding: 10px 16px;
+    transform: translateY(-160%);
+    border-radius: 8px;
+    background: var(--nw-purple-dark);
+    color: var(--nw-white);
+    font-weight: 600;
+    transition: transform var(--nw-transition);
+}
+
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+
+/* General section spacing */
+
+.section-padding {
+    padding: 105px 0;
+}
+
+
+.section-label {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: var(--nw-purple);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+
+.section-heading {
+    margin: 0 0 20px;
+    color: var(--nw-purple-dark);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -1.3px;
+    line-height: 1.25;
+}
+
+
+.section-heading span {
+    color: var(--nw-purple);
+}
+
+
+.section-header {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+
+.section-header > p {
+    max-width: 590px;
+    margin: 0 auto;
+    color: var(--nw-muted);
+}
+
+
+/* =========================================================
+   2. NAVIGATION
+========================================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid rgba(75, 27, 140, 0.08);
+    box-shadow: 0 5px 22px rgba(47, 19, 82, 0.045);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+
+.site-header .navbar {
+    min-height: 88px;
+    padding: 10px 0;
+}
+
+
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    margin-right: 28px;
+}
+
+
+.brand-logo {
+    width: 150px;
+    height: 66px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+
+.site-header .navbar-nav {
+    gap: 5px;
+}
+
+
+.site-header .nav-link {
+    position: relative;
+    padding: 12px 13px !important;
+    color: #494252;
+    font-size: 0.86rem;
+    font-weight: 500;
+    transition: color var(--nw-transition);
+}
+
+
+.site-header .nav-link::after {
+    position: absolute;
+    right: 13px;
+    bottom: 5px;
+    left: 13px;
+    height: 2px;
+    border-radius: 10px;
+    background: var(--nw-gradient);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--nw-transition);
+}
+
+
+.site-header .nav-link:hover,
+.site-header .nav-link:focus,
+.site-header .nav-link.active {
+    color: var(--nw-purple);
+}
+
+
+.site-header .nav-link:hover::after,
+.site-header .nav-link:focus::after,
+.site-header .nav-link.active::after {
+    transform: scaleX(1);
+}
+
+
+.nav-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 21px;
+    border: 1px solid transparent;
+    border-radius: 50px;
+    background: var(--nw-gradient);
+    box-shadow: 0 8px 20px rgba(123, 43, 223, 0.18);
+    color: var(--nw-white);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: transform var(--nw-transition), box-shadow var(--nw-transition);
+}
+
+
+.nav-contact-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(123, 43, 223, 0.27);
+    color: var(--nw-white);
+}
+
+
+.nav-contact-btn i {
+    font-size: 1rem;
+}
+
+
+.navbar-toggler {
+    padding: 8px 10px;
+    border: 1px solid var(--nw-border) !important;
+    border-radius: 10px;
+    box-shadow: none !important;
+}
+
+
+.navbar-toggler:focus-visible {
+    outline: 3px solid rgba(160, 92, 255, 0.3);
+    outline-offset: 3px;
+}
+
+
+.navbar-toggler-icon {
+    width: 1.35em;
+    height: 1.35em;
+}
+
+
+/* =========================================================
+   3. HERO SECTION
+========================================================= */
+
+.hero-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 88px 0 100px;
+    background:
+        radial-gradient(
+            circle at 4% 12%,
+            rgba(255, 121, 198, 0.13),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 88% 84%,
+            rgba(160, 92, 255, 0.13),
+            transparent 30%
+        ),
+        linear-gradient(
+            115deg,
+            #FCFAFF 0%,
+            #FFFFFF 55%,
+            #FBF7FF 100%
+        );
+}
+
+
+.hero-section::before {
+    position: absolute;
+    top: -150px;
+    right: -100px;
+    z-index: -1;
+    width: 430px;
+    height: 430px;
+    border: 1px solid rgba(123, 43, 223, 0.10);
+    border-radius: 50%;
+    content: "";
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 610px;
+    padding: 12px 0;
+}
+
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 9px 15px;
+    border: 1px solid rgba(123, 43, 223, 0.12);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--nw-purple-dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.35px;
+}
+
+
+.hero-label-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: var(--nw-pink);
+    box-shadow: 0 0 0 4px rgba(255, 121, 198, 0.15);
+}
+
+
+.hero-title {
+    max-width: 620px;
+    margin: 0 0 23px;
+    color: #26143E;
+    font-size: clamp(2.65rem, 5vw, 4.55rem);
+    font-weight: 700;
+    letter-spacing: -2.5px;
+    line-height: 1.12;
+}
+
+
+.hero-title span {
+    display: block;
+    padding-bottom: 5px;
+    background: var(--nw-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+.hero-description {
+    max-width: 535px;
+    margin: 0 0 30px;
+    color: var(--nw-muted);
+    font-size: 1rem;
+    line-height: 1.95;
+}
+
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px;
+}
+
+
+.btn-primary-custom,
+.btn-outline-custom,
+.btn-white-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    min-height: 53px;
+    padding: 0 23px;
+    border: 1px solid transparent;
+    border-radius: 50px;
+    font-size: 0.87rem;
+    font-weight: 600;
+    transition:
+        transform var(--nw-transition),
+        box-shadow var(--nw-transition),
+        background var(--nw-transition),
+        color var(--nw-transition);
+}
+
+
+.btn-primary-custom {
+    background: var(--nw-gradient);
+    box-shadow: 0 10px 24px rgba(123, 43, 223, 0.2);
+    color: var(--nw-white);
+}
+
+
+.btn-primary-custom:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 28px rgba(123, 43, 223, 0.28);
+    color: var(--nw-white);
+}
+
+
+.btn-primary-custom i,
+.btn-white-custom i {
+    transition: transform var(--nw-transition);
+}
+
+
+.btn-primary-custom:hover i,
+.btn-white-custom:hover i {
+    transform: translateX(4px);
+}
+
+
+.btn-outline-custom {
+    border-color: rgba(75, 27, 140, 0.22);
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--nw-purple-dark);
+}
+
+
+.btn-outline-custom:hover {
+    transform: translateY(-3px);
+    border-color: var(--nw-purple);
+    background: var(--nw-white);
+    color: var(--nw-purple);
+    box-shadow: var(--nw-shadow-sm);
+}
+
+
+.hero-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 37px;
+}
+
+
+.hero-highlight-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #5E5669;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+
+.hero-highlight-item i {
+    color: var(--nw-purple);
+    font-size: 1.12rem;
+}
+
+
+.hero-image-wrapper {
+    position: relative;
+    min-height: 465px;
+    padding: 0 12px 18px 0;
+}
+
+
+.hero-image-decoration {
+    position: absolute;
+    top: -19px;
+    right: -4px;
+    width: 72%;
+    height: 78%;
+    border: 2px solid rgba(255, 121, 198, 0.7);
+    border-radius: 35px;
+    transform: rotate(3deg);
+}
+
+
+.hero-image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 465px;
+    border: 7px solid rgba(255, 255, 255, 0.9);
+    border-radius: 30px;
+    object-fit: cover;
+    object-position: center;
+    box-shadow: var(--nw-shadow-lg);
+}
+
+
+.hero-floating-card {
+    position: absolute;
+    right: -15px;
+    bottom: 42px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 245px;
+    padding: 16px 19px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: var(--nw-shadow-md);
+}
+
+
+.floating-icon {
+    display: grid;
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--nw-gradient-soft);
+    color: var(--nw-purple);
+    font-size: 1.35rem;
+}
+
+
+.hero-floating-card h6 {
+    margin: 0 0 2px;
+    color: var(--nw-purple-dark);
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+
+.hero-floating-card p {
+    margin: 0;
+    color: var(--nw-muted);
+    font-size: 0.7rem;
+}
+
+
+/* =========================================================
+   4. COMPANY HIGHLIGHTS
+========================================================= */
+
+.highlights-section {
+    position: relative;
+    z-index: 3;
+    padding: 28px 0;
+    border-top: 1px solid rgba(75, 27, 140, 0.06);
+    border-bottom: 1px solid rgba(75, 27, 140, 0.07);
+    background: var(--nw-white);
+}
+
+
+.highlight-item {
+    min-height: 105px;
+    padding: 12px 8px;
+}
+
+
+.highlight-item i {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--nw-purple);
+    font-size: 1.45rem;
+    transition: transform var(--nw-transition), color var(--nw-transition);
+}
+
+
+.highlight-item h6 {
+    margin: 0 0 3px;
+    color: var(--nw-purple-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+
+.highlight-item p {
+    margin: 0;
+    color: var(--nw-muted);
+    font-size: 0.72rem;
+}
+
+
+.highlight-item:hover i {
+    transform: translateY(-4px);
+    color: var(--nw-pink);
+}
+
+
+/* =========================================================
+   5. ABOUT PREVIEW
+========================================================= */
+
+.about-preview {
+    background: var(--nw-white);
+}
+
+
+.about-image-wrapper {
+    position: relative;
+    padding: 0 20px 20px 0;
+}
+
+
+.about-image-wrapper::before {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 76%;
+    height: 75%;
+    border-radius: 26px;
+    background: var(--nw-gradient-soft);
+    content: "";
+}
+
+
+.about-image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 430px;
+    border-radius: 24px;
+    object-fit: cover;
+    box-shadow: var(--nw-shadow-md);
+}
+
+
+.about-image-caption {
+    position: absolute;
+    right: 35px;
+    bottom: 40px;
+    z-index: 2;
+    min-width: 205px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--nw-pink);
+    border-radius: 0 12px 12px 0;
+    background: rgba(54, 22, 92, 0.9);
+    color: var(--nw-white);
+    backdrop-filter: blur(8px);
+}
+
+
+.about-image-caption span {
+    display: block;
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+.about-image-caption p {
+    margin: 2px 0 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.72rem;
+}
+
+
+.about-content {
+    padding-left: 24px;
+}
+
+
+.about-content > p,
+.why-section .col-lg-5 > p,
+.logistics-section .col-lg-6 > p {
+    margin: 0 0 16px;
+    color: var(--nw-muted);
+    font-size: 0.91rem;
+    line-height: 1.95;
+}
+
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 12px;
+    color: var(--nw-purple);
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: gap var(--nw-transition), color var(--nw-transition);
+}
+
+
+.text-link:hover {
+    gap: 14px;
+    color: var(--nw-purple-dark);
+}
+
+
+/* =========================================================
+   6. REAL ESTATE SERVICES
+========================================================= */
+
+.services-section {
+    position: relative;
+    overflow: hidden;
+    background: var(--nw-soft);
+}
+
+
+.services-section::before {
+    position: absolute;
+    top: -170px;
+    left: -170px;
+    width: 370px;
+    height: 370px;
+    border: 1px solid rgba(123, 43, 223, 0.08);
+    border-radius: 50%;
+    content: "";
+}
+
+
+.service-card {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    min-height: 285px;
+    padding: 32px 28px;
+    border: 1px solid rgba(123, 43, 223, 0.08);
+    border-radius: var(--nw-radius-md);
+    background: var(--nw-white);
+    box-shadow: 0 8px 25px rgba(47, 19, 82, 0.045);
+    transition:
+        transform var(--nw-transition),
+        box-shadow var(--nw-transition),
+        border-color var(--nw-transition);
+}
+
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(160, 92, 255, 0.35);
+    box-shadow: var(--nw-shadow-md);
+}
+
+
+.service-icon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 24px;
+    place-items: center;
+    border-radius: 17px;
+    background: var(--nw-gradient-soft);
+    color: var(--nw-purple);
+    font-size: 1.65rem;
+    transition:
+        transform var(--nw-transition),
+        background var(--nw-transition),
+        color var(--nw-transition);
+}
+
+
+.service-card:hover .service-icon {
+    transform: rotate(-5deg) scale(1.06);
+    background: var(--nw-gradient);
+    color: var(--nw-white);
+}
+
+
+.service-card h5 {
+    margin: 0 0 12px;
+    color: var(--nw-purple-dark);
+    font-size: 1.08rem;
+    font-weight: 700;
+}
+
+
+.service-card p {
+    min-height: 78px;
+    margin: 0 0 18px;
+    color: var(--nw-muted);
+    font-size: 0.84rem;
+    line-height: 1.85;
+}
+
+
+.service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--nw-purple);
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: gap var(--nw-transition), color var(--nw-transition);
+}
+
+
+.service-link:hover {
+    gap: 13px;
+    color: var(--nw-purple-dark);
+}
+
+
+/* =========================================================
+   7. PROPERTY PROMO BANNER
+========================================================= */
+
+.property-promo-section {
+    padding-top: 95px;
+    padding-bottom: 95px;
+    background: var(--nw-white);
+}
+
+
+.property-promo-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding: 58px 55px;
+    border-radius: var(--nw-radius-lg);
+    background: var(--nw-gradient);
+    box-shadow: 0 22px 50px rgba(75, 27, 140, 0.2);
+}
+
+
+.property-promo-wrapper::before,
+.property-promo-wrapper::after {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+
+.property-promo-wrapper::before {
+    top: -175px;
+    left: 45%;
+    width: 350px;
+    height: 350px;
+}
+
+
+.property-promo-wrapper::after {
+    right: -100px;
+    bottom: -220px;
+    width: 430px;
+    height: 430px;
+}
+
+
+.property-promo-content {
+    position: relative;
+    z-index: 2;
+    max-width: 580px;
+}
+
+
+.property-promo-label,
+.cta-label {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #FFD4EF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+
+.property-promo-content h2 {
+    max-width: 550px;
+    margin: 0 0 17px;
+    color: var(--nw-white);
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+    font-weight: 700;
+    letter-spacing: -1.1px;
+    line-height: 1.28;
+}
+
+
+.property-promo-content p {
+    max-width: 520px;
+    margin: 0 0 25px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.9rem;
+    line-height: 1.9;
+}
+
+
+.btn-white-custom {
+    background: var(--nw-white);
+    color: var(--nw-purple-dark);
+    box-shadow: 0 9px 22px rgba(31, 10, 59, 0.12);
+}
+
+
+.btn-white-custom:hover {
+    transform: translateY(-3px);
+    background: #FFF0FA;
+    color: var(--nw-purple-dark);
+    box-shadow: 0 13px 26px rgba(31, 10, 59, 0.2);
+}
+
+
+.property-promo-image {
+    position: relative;
+    z-index: 2;
+    padding: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 23px;
+    background: rgba(255, 255, 255, 0.14);
+    transform: rotate(2deg);
+}
+
+
+.property-promo-image img {
+    width: 100%;
+    height: 265px;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   8. WHY CHOOSE US
+========================================================= */
+
+.why-section {
+    background: linear-gradient(
+        180deg,
+        #FFFFFF 0%,
+        #FCFAFF 100%
+    );
+}
+
+
+.why-section .section-heading {
+    max-width: 480px;
+}
+
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+.why-card {
+    min-height: 205px;
+    padding: 25px 24px;
+    border: 1px solid var(--nw-border);
+    border-radius: 18px;
+    background: var(--nw-white);
+    box-shadow: 0 7px 22px rgba(47, 19, 82, 0.04);
+    transition:
+        transform var(--nw-transition),
+        box-shadow var(--nw-transition),
+        border-color var(--nw-transition);
+}
+
+
+.why-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(160, 92, 255, 0.36);
+    box-shadow: var(--nw-shadow-sm);
+}
+
+
+.why-icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 15px;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--nw-gradient-soft);
+    color: var(--nw-purple);
+    font-size: 1.3rem;
+}
+
+
+.why-card h5 {
+    margin: 0 0 8px;
+    color: var(--nw-purple-dark);
+    font-size: 0.98rem;
+    font-weight: 700;
+}
+
+
+.why-card p {
+    margin: 0;
+    color: var(--nw-muted);
+    font-size: 0.78rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   9. HAULAGE & LOGISTICS
+   SECONDARY BUSINESS SECTION
+========================================================= */
+
+.logistics-section {
+    overflow: hidden;
+    background: var(--nw-soft);
+}
+
+
+.logistics-section .section-heading {
+    max-width: 520px;
+}
+
+
+.logistics-gallery {
+    position: relative;
+    min-height: 440px;
+    margin: 0 15px;
+}
+
+
+.logistics-image {
+    position: absolute;
+    border: 6px solid var(--nw-white);
+    border-radius: 23px;
+    object-fit: cover;
+    box-shadow: var(--nw-shadow-md);
+}
+
+
+.logistics-image-main {
+    top: 0;
+    left: 0;
+    width: 76%;
+    height: 355px;
+    object-position: center;
+}
+
+
+.logistics-image-small {
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 47%;
+    height: 220px;
+    object-position: center;
+}
+
+
+.logistics-badge {
+    position: absolute;
+    bottom: 25px;
+    left: 12px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 17px;
+    border-radius: 12px;
+    background: var(--nw-gradient);
+    box-shadow: var(--nw-shadow-md);
+    color: var(--nw-white);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+
+.logistics-badge i {
+    font-size: 1.15rem;
+}
+
+
+/* =========================================================
+   10. CONTACT CALL TO ACTION
+========================================================= */
+
+.contact-cta-section {
+    padding: 35px 0 90px;
+    background: var(--nw-soft);
+}
+
+
+.contact-cta-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 42px 48px;
+    border-radius: 24px;
+    background: var(--nw-gradient);
+    box-shadow: 0 18px 42px rgba(75, 27, 140, 0.17);
+}
+
+
+.contact-cta-wrapper > div {
+    max-width: 650px;
+}
+
+
+.contact-cta-wrapper h2 {
+    margin: 0 0 9px;
+    color: var(--nw-white);
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.3;
+}
+
+
+.contact-cta-wrapper p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.86rem;
+}
+
+
+.contact-cta-wrapper .btn-white-custom {
+    flex: 0 0 auto;
+}
+
+
+/* =========================================================
+   11. FOOTER
+========================================================= */
+
+.site-footer {
+    padding: 75px 0 0;
+    background: #241039;
+    color: var(--nw-white);
+}
+
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 18px;
+    padding: 5px 9px;
+    border-radius: 10px;
+    background: var(--nw-white);
+}
+
+
+.footer-brand img {
+    width: 145px;
+    height: 72px;
+    object-fit: contain;
+}
+
+
+.footer-description {
+    max-width: 335px;
+    margin: 0 0 15px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.82rem;
+    line-height: 1.9;
+}
+
+
+.footer-motto {
+    margin: 0;
+    color: #FFB9E3;
+    font-size: 0.8rem;
+    font-style: italic;
+    font-weight: 500;
+}
+
+
+.site-footer h5 {
+    margin: 8px 0 23px;
+    color: var(--nw-white);
+    font-size: 0.98rem;
+    font-weight: 700;
+}
+
+
+.footer-links,
+.footer-contact {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.8rem;
+    transition:
+        color var(--nw-transition),
+        padding-left var(--nw-transition);
+}
+
+
+.footer-links a:hover {
+    padding-left: 4px;
+    color: #FFB9E3;
+}
+
+
+.footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 15px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+
+.footer-contact i {
+    margin-top: 3px;
+    color: #FF9BD3;
+    font-size: 1rem;
+}
+
+
+.footer-contact a {
+    color: rgba(255, 255, 255, 0.76);
+    transition: color var(--nw-transition);
+}
+
+
+.footer-contact a:hover {
+    color: #FFB9E3;
+}
+
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 55px;
+    padding: 22px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+.footer-bottom p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.57);
+    font-size: 0.74rem;
+}
+
+
+.footer-bottom a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #FFB9E3;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition:
+        color var(--nw-transition),
+        gap var(--nw-transition);
+}
+
+
+.footer-bottom a:hover {
+    gap: 12px;
+    color: var(--nw-white);
+}
+
+
+/* =========================================================
+   12. FOCUS STATES
+========================================================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid rgba(255, 121, 198, 0.75);
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   13. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 1199.98px) {
+
+    .site-header .nav-link {
+        padding-right: 9px !important;
+        padding-left: 9px !important;
+        font-size: 0.81rem;
+    }
+
+    .brand-logo {
+        width: 135px;
+    }
+
+    .nav-contact-btn {
+        padding: 0 17px;
+    }
+
+    .hero-title {
+        font-size: clamp(2.55rem, 5vw, 3.8rem);
+    }
+
+}
+
+
+@media (max-width: 991.98px) {
+
+    .section-padding {
+        padding: 85px 0;
+    }
+
+    .site-header .navbar {
+        min-height: 78px;
+    }
+
+    .site-header .navbar-collapse {
+        padding: 14px 0 18px;
+    }
+
+    .site-header .navbar-nav {
+        align-items: stretch !important;
+        gap: 2px;
+    }
+
+    .site-header .nav-link {
+        display: inline-block;
+        padding: 10px 4px !important;
+        font-size: 0.9rem;
+    }
+
+    .site-header .nav-link::after {
+        right: auto;
+        bottom: 4px;
+        left: 4px;
+        width: 35px;
+    }
+
+    .nav-contact-btn {
+        display: inline-flex;
+        margin-top: 10px;
+    }
+
+    .hero-section {
+        padding: 70px 0 82px;
+    }
+
+    .hero-content {
+        max-width: 720px;
+    }
+
+    .hero-image-wrapper {
+        max-width: 680px;
+        min-height: 420px;
+        margin: 0 auto;
+    }
+
+    .hero-image {
+        height: 420px;
+    }
+
+    .about-content {
+        padding-left: 0;
+    }
+
+    .property-promo-wrapper {
+        padding: 45px 38px;
+    }
+
+    .property-promo-image img {
+        height: 245px;
+    }
+
+    .why-section .col-lg-5 {
+        max-width: 720px;
+    }
+
+    .logistics-gallery {
+        max-width: 620px;
+        margin: 10px auto 0;
+    }
+
+}
+
+
+/* =========================================================
+   14. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 767.98px) {
+
+    html {
+        scroll-padding-top: 82px;
+    }
+
+    .section-padding {
+        padding: 72px 0;
+    }
+
+    .site-header .navbar {
+        min-height: 72px;
+    }
+
+    .brand-logo {
+        width: 125px;
+        height: 57px;
+    }
+
+    .hero-section {
+        padding: 58px 0 72px;
+    }
+
+    .hero-label {
+        margin-bottom: 19px;
+        font-size: 0.62rem;
+        letter-spacing: 1px;
+    }
+
+    .hero-title {
+        max-width: 580px;
+        font-size: clamp(2.35rem, 8vw, 3.5rem);
+        letter-spacing: -1.7px;
+    }
+
+    .hero-description {
+        font-size: 0.91rem;
+    }
+
+    .hero-highlights {
+        gap: 12px 20px;
+        margin-top: 27px;
+    }
+
+    .hero-highlight-item {
+        font-size: 0.72rem;
+    }
+
+    .hero-image-wrapper {
+        min-height: 350px;
+        margin-top: 4px;
+        padding-right: 8px;
+    }
+
+    .hero-image {
+        height: 350px;
+        border-width: 5px;
+        border-radius: 23px;
+    }
+
+    .hero-image-decoration {
+        top: -12px;
+        right: 0;
+        border-radius: 25px;
+    }
+
+    .hero-floating-card {
+        right: 0;
+        bottom: 23px;
+        min-width: 220px;
+        padding: 12px 14px;
+    }
+
+    .highlights-section {
+        padding: 20px 0;
+    }
+
+    .highlight-item {
+        min-height: 100px;
+    }
+
+    .section-heading {
+        font-size: clamp(1.8rem, 6vw, 2.35rem);
+        letter-spacing: -0.8px;
+    }
+
+    .about-image {
+        height: 350px;
+    }
+
+    .about-image-caption {
+        right: 27px;
+        bottom: 34px;
+    }
+
+    .service-card {
+        min-height: auto;
+        padding: 28px 25px;
+    }
+
+    .service-card p {
+        min-height: auto;
+    }
+
+    .property-promo-section {
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
+
+    .property-promo-wrapper {
+        padding: 38px 28px;
+        border-radius: 23px;
+    }
+
+    .property-promo-content h2 {
+        font-size: 2rem;
+    }
+
+    .property-promo-image {
+        max-width: 470px;
+        margin: 10px auto 0;
+    }
+
+    .property-promo-image img {
+        height: 230px;
+    }
+
+    .why-grid {
+        gap: 13px;
+    }
+
+    .why-card {
+        min-height: 190px;
+        padding: 20px 17px;
+    }
+
+    .logistics-gallery {
+        min-height: 365px;
+        margin-right: 5px;
+        margin-left: 5px;
+    }
+
+    .logistics-image-main {
+        height: 295px;
+    }
+
+    .logistics-image-small {
+        height: 175px;
+    }
+
+    .contact-cta-section {
+        padding: 20px 0 70px;
+    }
+
+    .contact-cta-wrapper {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 34px 27px;
+    }
+
+    .site-footer {
+        padding-top: 60px;
+    }
+
+    .footer-bottom {
+        margin-top: 35px;
+    }
+
+}
+
+
+/* =========================================================
+   15. SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 575.98px) {
+
+    .section-padding {
+        padding: 62px 0;
+    }
+
+    .hero-section {
+        padding-top: 48px;
+    }
+
+    .hero-title {
+        font-size: clamp(2.15rem, 10vw, 2.85rem);
+    }
+
+    .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .hero-actions a {
+        width: 100%;
+    }
+
+    .hero-highlights {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-image-wrapper {
+        min-height: 290px;
+    }
+
+    .hero-image {
+        height: 290px;
+    }
+
+    .hero-floating-card {
+        right: 4px;
+        bottom: 14px;
+        min-width: 205px;
+    }
+
+    .highlight-item h6 {
+        font-size: 0.82rem;
+    }
+
+    .highlight-item p {
+        font-size: 0.66rem;
+    }
+
+    .about-image {
+        height: 290px;
+    }
+
+    .about-image-caption {
+        right: 22px;
+        bottom: 28px;
+        min-width: 185px;
+    }
+
+    .property-promo-wrapper {
+        padding: 32px 22px;
+    }
+
+    .property-promo-content h2 {
+        font-size: 1.75rem;
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .why-card {
+        min-height: auto;
+    }
+
+    .logistics-gallery {
+        min-height: 300px;
+    }
+
+    .logistics-image-main {
+        width: 82%;
+        height: 245px;
+    }
+
+    .logistics-image-small {
+        width: 48%;
+        height: 145px;
+    }
+
+    .logistics-badge {
+        bottom: 10px;
+        left: 0;
+        padding: 10px 13px;
+        font-size: 0.68rem;
+    }
+
+    .contact-cta-wrapper {
+        padding: 30px 22px;
+        border-radius: 19px;
+    }
+
+    .contact-cta-wrapper .btn-white-custom {
+        width: 100%;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}
+
+
+/* =========================================================
+   16. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
