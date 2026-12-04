@@ -1734,3 +1734,45 @@ button:focus-visible {
     }
 
 }
+
+/* ==========================================
+   JAVASCRIPT SCROLL ANIMATIONS
+========================================== */
+
+.nw-reveal {
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.nw-reveal.nw-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* NAVBAR SCROLL EFFECT */
+
+.site-header {
+    transition: box-shadow 0.3s ease;
+}
+
+.site-header.is-scrolled {
+    box-shadow: 0 8px 25px rgba(47, 19, 82, 0.11);
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nw-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+}
