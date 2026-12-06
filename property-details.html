@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Explore this luxury smart duplex in Guzape, Abuja. Discover its features, facilities and property details with Nezer World Ltd.">
+
+    <title>Luxury Smart Duplex – NEZER WORLD LTD</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Main Website CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        :root {
+            --brand-purple: #4a1b7b;
+            --brand-pink: #eb53c7;
+            --brand-dark: #25212b;
+            --light-bg: #f8f6fb;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #fff;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .navbar-brand {
+            color: var(--brand-purple);
+            font-weight: 800;
+        }
+
+        .navbar .nav-link {
+            font-weight: 500;
+            color: #333;
+            margin-left: 12px;
+            transition: 0.3s;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: var(--brand-pink);
+        }
+
+        .contact-nav {
+            background: var(--brand-purple);
+            color: #fff !important;
+            border-radius: 6px;
+            padding: 9px 20px !important;
+        }
+
+        .contact-nav:hover {
+            background: var(--brand-pink);
+            color: #fff !important;
+        }
+
+        /* HERO */
+        .property-hero {
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 100px 20px;
+            background:
+                linear-gradient(120deg, rgba(74, 27, 123, 0.92),
+                rgba(235, 83, 199, 0.75));
+        }
+
+        .property-hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .property-hero p {
+            font-size: 17px;
+            margin: 0;
+        }
+
+        /* PAGE CONTENT */
+        .details-section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            color: var(--brand-purple);
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        /* PROPERTY IMAGES */
+        .main-property-image {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 18px;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* CONTENT BOXES */
+        .detail-box {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 13px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.035);
+        }
+
+        .detail-box p {
+            line-height: 1.9;
+            color: #666;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .features-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            color: var(--brand-pink);
+            font-weight: 800;
+            margin-right: 12px;
+        }
+
+        /* SIDEBAR */
+        .sidebar-box {
+            background: var(--light-bg);
+            border: 1px solid #eee;
+            border-radius: 13px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .sidebar-box h4 {
+            color: var(--brand-purple);
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9e3ef;
+            font-size: 14px;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-item span:first-child {
+            color: #777;
+        }
+
+        .summary-item span:last-child {
+            color: #333;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .property-price {
+            color: var(--brand-pink) !important;
+            font-size: 17px;
+            font-weight: 800 !important;
+        }
+
+        .status-badge {
+            background: #e3f8eb;
+            color: #168344 !important;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+
+        /* BUTTONS */
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--brand-purple), var(--brand-pink));
+            color: #fff;
+            padding: 13px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            opacity: 0.88;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .cta-btn.full-width {
+            display: block;
+            text-align: center;
+        }
+
+        .phone-link {
+            color: var(--brand-purple);
+            text-decoration: none;
+            font-weight: 600;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .phone-link:hover {
+            color: var(--brand-pink);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #21152d;
+            color: #fff;
+            padding: 35px 15px;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 767px) {
+            .property-hero {
+                min-height: 300px;
+                padding: 75px 15px;
+            }
+
+            .details-section {
+                padding: 40px 0;
+            }
+
+            .main-property-image {
+                height: 280px;
+            }
+
+            .gallery-image {
+                height: 100px;
+            }
+
+            .detail-box,
+            .sidebar-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light py-3 sticky-top">
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <img src="../assets/images/logo.png" height="42" class="me-2" alt="Nezer World Logo">
+                NEZER WORLD LTD
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navMenu" aria-controls="navMenu"
+                aria-expanded="false" aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a href="../index.html" class="nav-link">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="properties.html" class="nav-link active">Properties</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="services.html" class="nav-link">Services</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="invest.html" class="nav-link">Invest</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="careers.html" class="nav-link">Careers</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-2">
+                        <a href="contact.html" class="nav-link contact-nav">Contact Us</a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- PROPERTY HERO -->
+    <section class="property-hero">
+
+        <div class="container">
+
+            <h1>Luxury Smart Duplex</h1>
+
+            <p>
+                Guzape, Abuja — Experience modern living where comfort meets elegance.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROPERTY DETAILS -->
+    <section class="details-section">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- LEFT COLUMN -->
+                <div class="col-lg-8">
+
+                    <!-- MAIN IMAGE -->
+                    <img
+                        src="../assets/images/project3 (5).jpg"
+                        class="main-property-image"
+                        alt="Luxury smart duplex">
+
+                    <!-- IMAGE GALLERY -->
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-4">
+                            <img
+                                src="../assets/images/project3 (6).jpg"
+                                class="gallery-image"
+                                alt="Property gallery image 1">
+                        </div>
+
+                        <div class="col-4">
+                            <img
+                                src="../assets/images/project3 (7).jpg"
+                                class="gallery-image"
+                                alt="Property gallery image 2">
+                        </div>
+
+                        <div class="col-4">
+                            <img
+                                src="../assets/images/project3 (5).jpg"
+                                class="gallery-image"
+                                alt="Property gallery image 3">
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROPERTY DESCRIPTION -->
+                    <div class="detail-box">
+
+                        <h3 class="section-title">Property Description</h3>
+
+                        <p>
+                            This luxury smart duplex is located in Guzape, Abuja —
+                            one of the fastest-growing and most secure estates in the FCT.
+                            Designed with elegance and built with premium materials,
+                            it features modern finishes, automated home systems,
+                            large living spaces, and stunning architectural design.
+                        </p>
+
+                        <p>
+                            The environment is serene, well-structured, and ideal for
+                            families, investors, diplomats, and high-net-worth individuals
+                            looking for both comfort and long-term value.
+                        </p>
+
+                    </div>
+
+
+                    <!-- PROPERTY FEATURES -->
+                    <div class="detail-box">
+
+                        <h3 class="section-title">Property Features</h3>
+
+                        <ul class="features-list">
+
+                            <li>6 En-suite Bedrooms</li>
+                            <li>Fully Automated Smart Home System</li>
+                            <li>Modern Fitted Kitchen + Store</li>
+                            <li>2 Living Rooms + Dining Area</li>
+                            <li>Walk-in Closet</li>
+                            <li>Private Lounge + Balcony View</li>
+                            <li>Borehole + Water Treatment</li>
+                            <li>CCTV Security System</li>
+                            <li>24/7 Estate Security</li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- REQUEST INSPECTION -->
+                    <div class="text-center my-5">
+
+                        <h3 class="section-title">Interested in This Property?</h3>
+
+                        <p class="text-muted">
+                            Get in touch with our team to request an inspection
+                            or make further enquiries.
+                        </p>
+
+                        <a href="contact.html" class="cta-btn">
+                            Request Inspection
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT COLUMN / SIDEBAR -->
+                <div class="col-lg-4">
+
+                    <!-- PROPERTY SUMMARY -->
+                    <div class="sidebar-box">
+
+                        <h4>Property Summary</h4>
+
+                        <div class="summary-item">
+                            <span>Location</span>
+                            <span>Guzape, Abuja</span>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>Price</span>
+                            <span class="property-price">₦350,000,000</span>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>Status</span>
+                            <span class="status-badge">Available</span>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>Category</span>
+                            <span>Luxury Duplex</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONTACT BOX -->
+                    <div class="sidebar-box">
+
+                        <h4>Need Help?</h4>
+
+                        <p class="text-muted">
+                            Call us for enquiries or to arrange a property inspection.
+                        </p>
+
+                        <p class="mb-1"><strong>Phone:</strong></p>
+
+                        <a href="tel:07036880168" class="phone-link">
+                            07036880168
+                        </a>
+
+                        <a href="tel:07042138380" class="phone-link mb-4">
+                            07042138380
+                        </a>
+
+                        <a href="contact.html" class="cta-btn full-width">
+                            Contact Us
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                &copy; 2025 NEZER WORLD LTD — Where Quality Meets Vision.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
