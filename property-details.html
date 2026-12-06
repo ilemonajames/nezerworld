@@ -1,21 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore this property with Nezer World Ltd.">
+
+    <meta name="description" content="Explore property details, images and investment opportunities with Nezer World Ltd.">
+
+    <meta name="theme-color" content="#4B1B8C">
+
     <title>Property Details | Nezer World Ltd</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- GOOGLE FONTS -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
+
     <style>
+
         :root {
             --purple: #4a1b7b;
             --light-purple: #6b35a5;
             --dark: #17121e;
             --light: #f7f5fa;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
@@ -24,8 +40,11 @@
             background: #fff;
         }
 
+        /* NAVIGATION */
+
         .navbar-brand img {
             height: 45px;
+            width: auto;
         }
 
         .navbar .nav-link {
@@ -38,50 +57,144 @@
             color: var(--purple);
         }
 
+
+        /* HERO */
+
         .property-hero {
-            background: linear-gradient(rgba(35, 12, 62, .75), rgba(35, 12, 62, .75)),
+            background:
+                linear-gradient(rgba(35, 12, 62, .78), rgba(35, 12, 62, .78)),
                 url('../assets/images/hero1.png') center/cover no-repeat;
-            padding: 110px 20px;
+
+            padding: 100px 20px;
             color: white;
             text-align: center;
         }
 
         .property-hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
             font-weight: 800;
+            margin-bottom: 15px;
         }
 
         .property-hero p {
             color: #eee;
+            margin-bottom: 0;
         }
+
+        .property-hero .badge {
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+
+        /* BREADCRUMB */
+
+        .property-breadcrumb {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #eee;
+        }
+
+        .property-breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+
+
+        /* GALLERY */
 
         .property-gallery {
             margin-top: 45px;
         }
 
+        .main-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #eee;
+        }
+
         .main-property-image {
             width: 100%;
-            height: 440px;
+            height: 480px;
             object-fit: cover;
-            border-radius: 15px;
-            cursor: pointer;
+            display: block;
+            cursor: zoom-in;
+            transition: .3s;
+        }
+
+        .main-property-image:hover {
+            transform: scale(1.015);
+        }
+
+        .gallery-count {
+            position: absolute;
+            bottom: 18px;
+            right: 18px;
+            background: rgba(0, 0, 0, .75);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+
+        .gallery-navigation {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 15px;
+            pointer-events: none;
+        }
+
+        .gallery-navigation button {
+            pointer-events: auto;
+            width: 43px;
+            height: 43px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .92);
+            color: var(--purple);
+            font-size: 20px;
+            transition: .3s;
+        }
+
+        .gallery-navigation button:hover {
+            background: var(--purple);
+            color: white;
+        }
+
+        .thumbnail-container {
+            margin-top: 15px;
         }
 
         .gallery-thumbnail {
             width: 100%;
-            height: 135px;
+            height: 115px;
             object-fit: cover;
-            border-radius: 12px;
+            border-radius: 10px;
             cursor: pointer;
+            border: 3px solid transparent;
             transition: .3s;
         }
 
         .gallery-thumbnail:hover {
-            transform: scale(1.03);
             opacity: .85;
         }
 
+        .gallery-thumbnail.active {
+            border-color: var(--purple);
+        }
+
+
+        /* CONTENT BOXES */
+
         .section-box {
-            background: #fff;
+            background: white;
             border: 1px solid #eee;
             border-radius: 15px;
             padding: 28px;
@@ -95,17 +208,26 @@
             margin-bottom: 20px;
         }
 
+        .property-description {
+            line-height: 1.9;
+            color: #666;
+        }
+
         .property-feature {
             display: flex;
             gap: 12px;
             align-items: center;
             margin-bottom: 18px;
+            color: #555;
         }
 
         .property-feature i {
             color: var(--purple);
             font-size: 21px;
         }
+
+
+        /* SIDEBAR */
 
         .sidebar-box {
             background: var(--light);
@@ -116,8 +238,20 @@
 
         .property-price {
             color: var(--purple);
-            font-size: 27px;
+            font-size: clamp(22px, 3vw, 28px);
             font-weight: 800;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .sidebar-detail {
+            margin-bottom: 18px;
+            line-height: 1.7;
+        }
+
+        .sidebar-detail i {
+            color: var(--purple);
+            margin-right: 7px;
         }
 
         .contact-btn {
@@ -138,28 +272,55 @@
             color: white;
         }
 
+
+        /* BACK BUTTON */
+
+        .back-to-properties {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--purple);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 35px;
+        }
+
+        .back-to-properties:hover {
+            color: var(--light-purple);
+        }
+
+
+        /* FOOTER */
+
         .property-footer {
             background: var(--dark);
             color: white;
-            padding: 30px 0;
+            padding: 35px 0;
             margin-top: 70px;
             text-align: center;
         }
+
+        .property-footer p {
+            line-height: 1.8;
+        }
+
+
+        /* IMAGE MODAL */
 
         .image-modal {
             display: none;
             position: fixed;
             z-index: 9999;
             inset: 0;
-            background: rgba(0, 0, 0, .92);
+            background: rgba(0, 0, 0, .95);
             justify-content: center;
             align-items: center;
             padding: 25px;
         }
 
         .image-modal img {
-            max-width: 95%;
-            max-height: 90vh;
+            max-width: 90%;
+            max-height: 85vh;
             object-fit: contain;
             border-radius: 10px;
         }
@@ -171,187 +332,283 @@
             background: transparent;
             border: none;
             color: white;
-            font-size: 38px;
+            font-size: 40px;
             cursor: pointer;
         }
 
+        .image-modal .modal-prev,
+        .image-modal .modal-next {
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 35px;
+        }
+
+        .image-modal .modal-prev {
+            left: 25px;
+            right: auto;
+        }
+
+        .image-modal .modal-next {
+            right: 25px;
+        }
+
+
+        /* MOBILE */
+
         @media (max-width: 768px) {
+
             .property-hero {
-                padding: 80px 15px;
+                padding: 75px 15px;
             }
 
             .main-property-image {
-                height: 280px;
+                height: 290px;
             }
 
             .gallery-thumbnail {
-                height: 90px;
+                height: 85px;
             }
+
+            .section-box {
+                padding: 20px;
+            }
+
+            .sidebar-box {
+                padding: 20px;
+            }
+
         }
+
     </style>
+
 </head>
+
 
 <body>
 
+
 <!-- NAVIGATION -->
+
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+
     <div class="container">
 
         <a class="navbar-brand fw-bold" href="../index.html">
             <img src="../assets/images/logo.png" alt="Nezer World Logo">
         </a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navMenu"
+            aria-controls="navMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navMenu">
+
             <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
-                <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
-                <li class="nav-item"><a href="properties.html" class="nav-link active">Properties</a></li>
-                <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
-                <li class="nav-item"><a href="invest.html" class="nav-link">Investment</a></li>
-                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+
+                <li class="nav-item">
+                    <a href="../index.html" class="nav-link">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="properties.html" class="nav-link active">Properties</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="services.html" class="nav-link">Services</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="invest.html" class="nav-link">Investment</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+
             </ul>
+
         </div>
 
     </div>
+
 </nav>
 
+
+
 <!-- PROPERTY HERO -->
+
 <section class="property-hero">
+
     <div class="container">
-        <span class="badge bg-light text-dark mb-3">FEATURED PROPERTY</span>
-        <h1>Luxury Smart Duplex</h1>
-        <p class="lead">
+
+        <span class="badge bg-light text-dark mb-3" id="propertyBadge">
+            FEATURED PROPERTY
+        </span>
+
+        <h1 id="propertyTitle">
+            Loading Property...
+        </h1>
+
+        <p class="lead" id="propertyLocation">
             <i class="bi bi-geo-alt-fill"></i>
-            Guzape, Abuja
+            Loading location...
         </p>
+
+        <div class="property-breadcrumb">
+            <a href="../index.html">Home</a>
+            <i class="bi bi-chevron-right mx-2"></i>
+            <a href="properties.html">Properties</a>
+            <i class="bi bi-chevron-right mx-2"></i>
+            <span>Property Details</span>
+        </div>
+
     </div>
+
 </section>
 
+
+
 <!-- PROPERTY DETAILS -->
+
 <div class="container">
+
+    <a href="properties.html" class="back-to-properties">
+        <i class="bi bi-arrow-left"></i>
+        Back to Properties
+    </a>
+
 
     <div class="row">
 
+        <!-- MAIN CONTENT -->
+
         <div class="col-lg-8">
 
-            <!-- PROPERTY IMAGE GALLERY -->
+
+            <!-- PROPERTY GALLERY -->
+
             <div class="property-gallery">
 
-                <img
-                    src="../assets/images/hero1.png"
-                    alt="Luxury residential property"
-                    class="main-property-image"
-                    id="mainPropertyImage"
-                    onclick="openImage(this.src)"
-                >
+                <div class="main-image-wrapper">
 
-                <div class="row g-3 mt-2">
+                    <img
+                        src="../assets/images/hero1.png"
+                        alt="Property image"
+                        class="main-property-image"
+                        id="mainPropertyImage"
+                    >
 
-                    <div class="col-4">
-                        <img
-                            src="../assets/images/hero1.png"
-                            class="gallery-thumbnail"
-                            alt="Property exterior"
-                            onclick="changeImage(this)"
-                        >
+                    <div class="gallery-navigation">
+
+                        <button type="button" id="previousImage" aria-label="Previous image">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+
+                        <button type="button" id="nextImage" aria-label="Next image">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+
                     </div>
 
-                    <div class="col-4">
-                        <!-- Rename your file to project2.png -->
-                        <img
-                            src="../assets/images/project2.png"
-                            class="gallery-thumbnail"
-                            alt="Modern residential building"
-                            onclick="changeImage(this)"
-                        >
-                    </div>
+                    <span class="gallery-count" id="galleryCount">
+                        1 / 3
+                    </span>
 
-                    <div class="col-4">
-                        <img
-                            src="../assets/images/project3.jpg"
-                            class="gallery-thumbnail"
-                            alt="Multi-storey building"
-                            onclick="changeImage(this)"
-                        >
-                    </div>
+                </div>
+
+
+                <!-- THUMBNAILS -->
+
+                <div class="row g-3 thumbnail-container" id="thumbnailContainer">
 
                 </div>
 
             </div>
 
+
+
             <!-- DESCRIPTION -->
+
             <div class="section-box">
 
-                <h3 class="section-title">Property Description</h3>
+                <h3 class="section-title">
+                    Property Description
+                </h3>
 
-                <p>
-                    This luxury smart duplex is located in Guzape, Abuja.
-                    Designed with elegance and modern living in mind, the
-                    property offers spacious living areas, quality finishes
-                    and a comfortable residential environment.
-                </p>
+                <div id="propertyDescription" class="property-description">
 
-                <p>
-                    It is presented as an opportunity for families,
-                    investors and individuals looking for quality
-                    residential property.
-                </p>
+                    Loading property description...
+
+                </div>
 
             </div>
 
+
+
             <!-- FEATURES -->
+
             <div class="section-box">
 
-                <h3 class="section-title">Property Features</h3>
+                <h3 class="section-title">
+                    Property Features
+                </h3>
+
+                <div class="row" id="propertyFeatures">
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ADDITIONAL INFORMATION -->
+
+            <div class="section-box">
+
+                <h3 class="section-title">
+                    Additional Information
+                </h3>
 
                 <div class="row">
 
                     <div class="col-md-6">
+
                         <div class="property-feature">
-                            <i class="bi bi-house-door"></i>
-                            <span>6 En-suite Bedrooms</span>
+                            <i class="bi bi-house-check"></i>
+                            <span id="propertyType">Property Type</span>
                         </div>
 
                         <div class="property-feature">
-                            <i class="bi bi-lightbulb"></i>
-                            <span>Smart Home System</span>
+                            <i class="bi bi-stars"></i>
+                            <span id="propertyFurnishing">Furnishing</span>
                         </div>
 
-                        <div class="property-feature">
-                            <i class="bi bi-cup-hot"></i>
-                            <span>Modern Fitted Kitchen</span>
-                        </div>
-
-                        <div class="property-feature">
-                            <i class="bi bi-tv"></i>
-                            <span>2 Living Rooms</span>
-                        </div>
                     </div>
 
                     <div class="col-md-6">
+
                         <div class="property-feature">
-                            <i class="bi bi-door-open"></i>
-                            <span>Walk-in Closet</span>
+                            <i class="bi bi-tag"></i>
+                            <span id="propertyCategory">Category</span>
                         </div>
 
                         <div class="property-feature">
-                            <i class="bi bi-building"></i>
-                            <span>Private Lounge and Balcony</span>
+                            <i class="bi bi-check-circle"></i>
+                            <span id="propertyStatus">Availability</span>
                         </div>
 
-                        <div class="property-feature">
-                            <i class="bi bi-water"></i>
-                            <span>Borehole and Water Treatment</span>
-                        </div>
-
-                        <div class="property-feature">
-                            <i class="bi bi-shield-check"></i>
-                            <span>24/7 Estate Security</span>
-                        </div>
                     </div>
 
                 </div>
@@ -360,42 +617,114 @@
 
         </div>
 
-        <!-- PROPERTY SIDEBAR -->
+
+
+        <!-- SIDEBAR -->
+
         <div class="col-lg-4">
+
+
+            <!-- PROPERTY SUMMARY -->
 
             <div class="sidebar-box">
 
-                <span class="badge bg-success mb-3">Available</span>
+                <span class="badge bg-success mb-3" id="availabilityBadge">
+                    Available
+                </span>
 
-                <h4 class="fw-bold">Property Summary</h4>
+                <h4 class="fw-bold">
+                    Property Summary
+                </h4>
 
-                <p class="text-muted mb-1">Asking Price</p>
+                <p class="text-muted mb-1">
+                    Asking Price
+                </p>
 
-                <div class="property-price">₦350,000,000</div>
+                <div class="property-price" id="propertyPrice">
+                    ₦350,000,000
+                </div>
 
                 <hr>
 
-                <p><strong><i class="bi bi-geo-alt text-secondary"></i> Location:</strong><br>Guzape, Abuja</p>
+                <div class="sidebar-detail">
 
-                <p><strong><i class="bi bi-house text-secondary"></i> Category:</strong><br>Luxury Duplex</p>
+                    <strong>
+                        <i class="bi bi-geo-alt"></i>
+                        Location:
+                    </strong>
 
-                <p><strong><i class="bi bi-door-closed text-secondary"></i> Bedrooms:</strong><br>6</p>
+                    <br>
 
-                <p><strong><i class="bi bi-check-circle text-secondary"></i> Status:</strong><br>Available</p>
+                    <span id="summaryLocation"></span>
+
+                </div>
+
+
+                <div class="sidebar-detail">
+
+                    <strong>
+                        <i class="bi bi-house"></i>
+                        Property Type:
+                    </strong>
+
+                    <br>
+
+                    <span id="summaryType"></span>
+
+                </div>
+
+
+                <div class="sidebar-detail">
+
+                    <strong>
+                        <i class="bi bi-door-closed"></i>
+                        Bedrooms / Size:
+                    </strong>
+
+                    <br>
+
+                    <span id="summarySize"></span>
+
+                </div>
+
+
+                <div class="sidebar-detail">
+
+                    <strong>
+                        <i class="bi bi-check-circle"></i>
+                        Status:
+                    </strong>
+
+                    <br>
+
+                    <span id="summaryStatus"></span>
+
+                </div>
+
 
                 <a href="contact.html" class="contact-btn">
-                    Request Inspection <i class="bi bi-arrow-right"></i>
+                    Request Inspection
+                    <i class="bi bi-arrow-right"></i>
                 </a>
 
             </div>
 
+
+
+            <!-- CONTACT INFORMATION -->
+
             <div class="sidebar-box">
 
-                <h5 class="fw-bold mb-3">Need More Information?</h5>
+                <h5 class="fw-bold mb-3">
+                    Need More Information?
+                </h5>
 
-                <p>Speak with our team for property enquiries and inspection arrangements.</p>
+                <p>
+                    Speak with our team for property enquiries and inspection arrangements.
+                </p>
 
-                <p><strong>Phone:</strong><br>
+                <p>
+                    <strong>Phone:</strong><br>
                     07036880168<br>
                     07042138380
                 </p>
@@ -412,43 +741,644 @@
 
 </div>
 
+
+
 <!-- IMAGE VIEWER -->
-<div class="image-modal" id="imageModal" onclick="closeImage()">
-    <button type="button" aria-label="Close image viewer">&times;</button>
+
+<div class="image-modal" id="imageModal">
+
+    <button type="button" id="closeModal" aria-label="Close image viewer">
+        &times;
+    </button>
+
+    <button type="button" class="modal-prev" id="modalPrevious" aria-label="Previous image">
+        <i class="bi bi-chevron-left"></i>
+    </button>
+
     <img id="modalImage" alt="Enlarged property image">
+
+    <button type="button" class="modal-next" id="modalNext" aria-label="Next image">
+        <i class="bi bi-chevron-right"></i>
+    </button>
+
 </div>
 
+
+
 <!-- FOOTER -->
+
 <footer class="property-footer">
+
     <div class="container">
+
         <p class="mb-0">
-            &copy; 2026 Nezer World Ltd. All Rights Reserved.
+
+            &copy; <span id="currentYear"></span> Nezer World Ltd.
+
+            All Rights Reserved.
+
             <br>
+
             Where Quality Meets Vision.
+
         </p>
+
     </div>
+
 </footer>
+
+
+
+<!-- BOOTSTRAP JS -->
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+
+
+<!-- PROPERTY DETAILS JAVASCRIPT -->
+
 <script>
-    function changeImage(thumbnail) {
-        document.getElementById("mainPropertyImage").src = thumbnail.src;
+
+    // ==========================================
+    // PROPERTY DATABASE
+    // ==========================================
+
+    const properties = {
+
+        "luxury-smart-duplex": {
+
+            title: "Luxury Smart Duplex",
+
+            location: "Guzape, Abuja",
+
+            badge: "FEATURED PROPERTY",
+
+            price: "₦350,000,000",
+
+            type: "Detached Duplex",
+
+            category: "Residential",
+
+            size: "6 Bedrooms",
+
+            furnishing: "Semi-Furnished",
+
+            status: "Available",
+
+            description: [
+                "This luxury smart duplex is located in Guzape, Abuja. Designed with elegance and modern living in mind, the property offers spacious living areas, quality finishes and a comfortable residential environment.",
+                "It is presented as an opportunity for families, investors and individuals looking for quality residential property."
+            ],
+
+            features: [
+                ["bi-house-door", "6 En-suite Bedrooms"],
+                ["bi-lightbulb", "Smart Home System"],
+                ["bi-cup-hot", "Modern Fitted Kitchen"],
+                ["bi-tv", "2 Living Rooms"],
+                ["bi-door-open", "Walk-in Closet"],
+                ["bi-building", "Private Lounge and Balcony"],
+                ["bi-water", "Borehole and Water Treatment"],
+                ["bi-shield-check", "24/7 Estate Security"]
+            ],
+
+            images: [
+                "../assets/images/hero1.png",
+                "../assets/images/project3.jpg",
+                "../assets/images/project3%20(1).jpg",
+                "../assets/images/project3%20(2).jpg"
+            ]
+
+        },
+
+
+        "grand-residence": {
+
+            title: "The Grand Residence",
+
+            location: "Lekki Phase 1, Lagos",
+
+            badge: "PREMIUM PROPERTY",
+
+            price: "₦280,000,000",
+
+            type: "Semi-Detached Duplex",
+
+            category: "Residential",
+
+            size: "5 Bedrooms",
+
+            furnishing: "Semi-Furnished",
+
+            status: "Available",
+
+            description: [
+                "The Grand Residence is a proposed premium residential listing in Lekki Phase 1, Lagos. Its design focuses on spacious interiors, modern finishing and comfortable family living.",
+                "The property offers an opportunity for buyers seeking a contemporary home in a well-known Lagos neighbourhood."
+            ],
+
+            features: [
+                ["bi-house-door", "5 Bedrooms"],
+                ["bi-droplet", "5 Bathrooms"],
+                ["bi-cup-hot", "Modern Kitchen"],
+                ["bi-car-front", "Parking Space"],
+                ["bi-building", "Spacious Living Areas"],
+                ["bi-shield-check", "Residential Security"]
+            ],
+
+            images: [
+                "../assets/images/project3.jpg",
+                "../assets/images/project3%20(2).jpg",
+                "../assets/images/project3%20(3).jpg",
+                "../assets/images/project3%20(4).jpg"
+            ]
+
+        },
+
+
+        "emerald-apartments": {
+
+            title: "Emerald Serviced Apartments",
+
+            location: "GRA, Port Harcourt",
+
+            badge: "FEATURED PROPERTY",
+
+            price: "₦95,000,000",
+
+            type: "Serviced Apartment",
+
+            category: "Residential",
+
+            size: "3 Bedrooms",
+
+            furnishing: "Fully Furnished",
+
+            status: "Available",
+
+            description: [
+                "Emerald Serviced Apartments is a proposed residential listing in GRA, Port Harcourt. It is designed around comfortable living, modern interiors and practical facilities.",
+                "The property is presented as an option for individuals and families seeking a furnished apartment."
+            ],
+
+            features: [
+                ["bi-house-door", "3 Bedrooms"],
+                ["bi-droplet", "3 Bathrooms"],
+                ["bi-stars", "Furnished Interiors"],
+                ["bi-cup-hot", "Modern Kitchen"],
+                ["bi-wifi", "Internet Ready"],
+                ["bi-shield-check", "Secure Environment"]
+            ],
+
+            images: [
+                "../assets/images/project3%20(1).jpg",
+                "../assets/images/project3%20(3).jpg",
+                "../assets/images/project3%20(5).jpg",
+                "../assets/images/project3%20(6).jpg"
+            ]
+
+        },
+
+
+        "haven-terraces": {
+
+            title: "The Haven Terraces",
+
+            location: "Gwarinpa, Abuja",
+
+            badge: "NEW LISTING",
+
+            price: "₦180,000,000",
+
+            type: "Terrace Duplex",
+
+            category: "Residential",
+
+            size: "4 Bedrooms",
+
+            furnishing: "Unfurnished",
+
+            status: "Available",
+
+            description: [
+                "The Haven Terraces is a proposed residential property in Gwarinpa, Abuja. The property is designed to provide comfortable living spaces and a modern residential environment.",
+                "Its layout makes it suitable for families looking for a contemporary terrace duplex."
+            ],
+
+            features: [
+                ["bi-house-door", "4 Bedrooms"],
+                ["bi-droplet", "4 Bathrooms"],
+                ["bi-cup-hot", "Modern Kitchen"],
+                ["bi-car-front", "Parking Space"],
+                ["bi-building", "Spacious Living Areas"],
+                ["bi-shield-check", "Estate Security"]
+            ],
+
+            images: [
+                "../assets/images/project3%20(2).jpg",
+                "../assets/images/project3%20(4).jpg",
+                "../assets/images/project3%20(5).jpg",
+                "../assets/images/project3%20(7).jpg"
+            ]
+
+        },
+
+
+        "greenfield-estate": {
+
+            title: "Greenfield Residential Estate",
+
+            location: "Lokogoma, Abuja",
+
+            badge: "INVESTMENT OPPORTUNITY",
+
+            price: "₦45,000,000",
+
+            type: "Residential Land",
+
+            category: "Land",
+
+            size: "500 Square Metres",
+
+            furnishing: "Not Applicable",
+
+            status: "Available",
+
+            description: [
+                "Greenfield Residential Estate is a proposed land listing in Lokogoma, Abuja. The opportunity is intended for buyers interested in acquiring residential land for future development.",
+                "Interested buyers should confirm the plot dimensions, title documents, survey information and development conditions before making any commitment."
+            ],
+
+            features: [
+                ["bi-rulers", "500 Square Metres"],
+                ["bi-house", "Residential Land"],
+                ["bi-geo-alt", "Lokogoma Location"],
+                ["bi-file-earmark-check", "Title Documents To Be Verified"],
+                ["bi-building", "Suitable For Residential Development"]
+            ],
+
+            images: [
+                "../assets/images/project3%20(3).jpg",
+                "../assets/images/project3%20(5).jpg",
+                "../assets/images/project3%20(6).jpg",
+                "../assets/images/project3%20(7).jpg"
+            ]
+
+        },
+
+
+        "prime-business-plaza": {
+
+            title: "Prime Business Plaza",
+
+            location: "Wuse 2, Abuja",
+
+            badge: "COMMERCIAL PROPERTY",
+
+            price: "₦220,000,000",
+
+            type: "Commercial Property",
+
+            category: "Commercial",
+
+            size: "Commercial Space",
+
+            furnishing: "Unfurnished",
+
+            status: "Available",
+
+            description: [
+                "Prime Business Plaza is a proposed commercial property listing in Wuse 2, Abuja. It is presented as an opportunity for businesses and investors seeking commercial space.",
+                "Interested buyers should confirm the property's available floor area, permitted uses, title documents and facilities before proceeding."
+            ],
+
+            features: [
+                ["bi-building", "Commercial Building"],
+                ["bi-briefcase", "Business Space"],
+                ["bi-geo-alt", "Wuse 2 Location"],
+                ["bi-car-front", "Parking Facilities"],
+                ["bi-shop", "Retail Or Office Use"],
+                ["bi-shield-check", "Security"]
+            ],
+
+            images: [
+                "../assets/images/project3%20(4).jpg",
+                "../assets/images/project3%20(5).jpg",
+                "../assets/images/project3%20(6).jpg",
+                "../assets/images/project3%20(7).jpg"
+            ]
+
+        }
+
+    };
+
+
+    // ==========================================
+    // GET SELECTED PROPERTY
+    // ==========================================
+
+    const params = new URLSearchParams(window.location.search);
+
+    const propertyId = params.get("id") || "luxury-smart-duplex";
+
+    const property = properties[propertyId];
+
+
+    // ==========================================
+    // HANDLE UNKNOWN PROPERTY
+    // ==========================================
+
+    if (!property) {
+
+        document.getElementById("propertyTitle").textContent = "Property Not Found";
+
+        document.getElementById("propertyLocation").textContent =
+            "The requested property could not be found.";
+
+        document.getElementById("propertyDescription").textContent =
+            "Please return to the properties page and select a valid property listing.";
+
+        document.getElementById("propertyPrice").textContent = "Unavailable";
+
+        document.getElementById("propertyFeatures").innerHTML = "";
+
+        document.getElementById("thumbnailContainer").innerHTML = "";
+
+        document.querySelector(".property-gallery").style.display = "none";
+
+        document.querySelector(".sidebar-box").style.display = "none";
+
+        document.querySelectorAll(".sidebar-box")[1].style.display = "none";
+
+    } else {
+
+
+        // ==========================================
+        // DISPLAY PROPERTY INFORMATION
+        // ==========================================
+
+        document.title = property.title + " | Nezer World Ltd";
+
+        document.getElementById("propertyTitle").textContent = property.title;
+
+        document.getElementById("propertyLocation").innerHTML =
+            '<i class="bi bi-geo-alt-fill"></i> ' + property.location;
+
+        document.getElementById("propertyBadge").textContent = property.badge;
+
+        document.getElementById("propertyPrice").textContent = property.price;
+
+        document.getElementById("propertyDescription").innerHTML =
+            property.description.map(text => `<p>${text}</p>`).join("");
+
+        document.getElementById("propertyType").textContent = property.type;
+
+        document.getElementById("propertyFurnishing").textContent = property.furnishing;
+
+        document.getElementById("propertyCategory").textContent = property.category;
+
+        document.getElementById("propertyStatus").textContent = property.status;
+
+        document.getElementById("summaryLocation").textContent = property.location;
+
+        document.getElementById("summaryType").textContent = property.type;
+
+        document.getElementById("summarySize").textContent = property.size;
+
+        document.getElementById("summaryStatus").textContent = property.status;
+
+        document.getElementById("availabilityBadge").textContent = property.status;
+
+
+        // ==========================================
+        // DISPLAY PROPERTY FEATURES
+        // ==========================================
+
+        document.getElementById("propertyFeatures").innerHTML =
+            property.features.map(feature => `
+
+                <div class="col-md-6">
+
+                    <div class="property-feature">
+
+                        <i class="bi ${feature[0]}"></i>
+
+                        <span>${feature[1]}</span>
+
+                    </div>
+
+                </div>
+
+            `).join("");
+
+
+        // ==========================================
+        // PROPERTY IMAGE GALLERY
+        // ==========================================
+
+        let currentImageIndex = 0;
+
+        const mainImage = document.getElementById("mainPropertyImage");
+
+        const thumbnails = document.getElementById("thumbnailContainer");
+
+        const galleryCount = document.getElementById("galleryCount");
+
+        const modal = document.getElementById("imageModal");
+
+        const modalImage = document.getElementById("modalImage");
+
+
+        // Set initial main image
+
+        mainImage.src = property.images[0];
+
+        mainImage.alt = property.title;
+
+
+        // Generate thumbnails
+
+        thumbnails.innerHTML = property.images.map((image, index) => `
+
+            <div class="col-3">
+
+                <img
+                    src="${image}"
+                    alt="${property.title} image ${index + 1}"
+                    class="gallery-thumbnail ${index === 0 ? 'active' : ''}"
+                    data-index="${index}"
+                >
+
+            </div>
+
+        `).join("");
+
+
+        // ==========================================
+        // CHANGE MAIN IMAGE
+        // ==========================================
+
+        function showImage(index) {
+
+            currentImageIndex =
+                (index + property.images.length) % property.images.length;
+
+            const selectedImage = property.images[currentImageIndex];
+
+            mainImage.src = selectedImage;
+
+            modalImage.src = selectedImage;
+
+            galleryCount.textContent =
+                `${currentImageIndex + 1} / ${property.images.length}`;
+
+            document.querySelectorAll(".gallery-thumbnail").forEach((thumbnail, i) => {
+
+                thumbnail.classList.toggle(
+                    "active",
+                    i === currentImageIndex
+                );
+
+            });
+
+        }
+
+
+        // Thumbnail clicks
+
+        thumbnails.addEventListener("click", function(event) {
+
+            const thumbnail = event.target.closest(".gallery-thumbnail");
+
+            if (!thumbnail) return;
+
+            showImage(Number(thumbnail.dataset.index));
+
+        });
+
+
+        // Previous and next buttons
+
+        document.getElementById("previousImage").addEventListener("click", function() {
+
+            showImage(currentImageIndex - 1);
+
+        });
+
+
+        document.getElementById("nextImage").addEventListener("click", function() {
+
+            showImage(currentImageIndex + 1);
+
+        });
+
+
+        // ==========================================
+        // FULL-SCREEN IMAGE VIEWER
+        // ==========================================
+
+        function openImage() {
+
+            modalImage.src = property.images[currentImageIndex];
+
+            modal.style.display = "flex";
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        function closeImage() {
+
+            modal.style.display = "none";
+
+            document.body.style.overflow = "";
+
+        }
+
+
+        mainImage.addEventListener("click", openImage);
+
+        document.getElementById("closeModal").addEventListener("click", closeImage);
+
+
+        modal.addEventListener("click", function(event) {
+
+            if (event.target === modal) {
+
+                closeImage();
+
+            }
+
+        });
+
+
+        // Modal navigation
+
+        document.getElementById("modalPrevious").addEventListener("click", function(event) {
+
+            event.stopPropagation();
+
+            showImage(currentImageIndex - 1);
+
+        });
+
+
+        document.getElementById("modalNext").addEventListener("click", function(event) {
+
+            event.stopPropagation();
+
+            showImage(currentImageIndex + 1);
+
+        });
+
+
+        // Keyboard navigation
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                closeImage();
+
+            }
+
+            if (event.key === "ArrowRight") {
+
+                showImage(currentImageIndex + 1);
+
+            }
+
+            if (event.key === "ArrowLeft") {
+
+                showImage(currentImageIndex - 1);
+
+            }
+
+        });
+
+
+        // ==========================================
+        // PROPERTY CONTACT LINKS
+        // ==========================================
+
+        document.querySelectorAll(".contact-btn").forEach(button => {
+
+            button.href =
+                "contact.html?property=" + encodeURIComponent(property.title);
+
+        });
+
+
     }
 
-    function openImage(imageSrc) {
-        document.getElementById("modalImage").src = imageSrc;
-        document.getElementById("imageModal").style.display = "flex";
-    }
 
-    function closeImage() {
-        document.getElementById("imageModal").style.display = "none";
-    }
+    // CURRENT YEAR
 
-    document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeImage();
-    });
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
 </script>
 
 </body>
+
 </html>
